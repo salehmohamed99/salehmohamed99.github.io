@@ -1,0 +1,173 @@
+@let data = langService.data();
+@let work = data.workHeader;
+@let isRtl = langService.isRtl();
+
+<section class="editorial-section work-section" id="work" aria-label="Selected Engineering Work">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <span class="section-eyebrow">{{ work.eyebrow }}</span>
+      <h2 class="section-title">{{ work.title }}</h2>
+      <p class="section-desc">{{ work.description }}</p>
+    </div>
+
+    <!-- Asymmetric Project Grid -->
+    <div class="asymmetric-grid">
+      <!-- 1. FEATURED DOMINANT PROJECT (Project 01) -->
+      @if (featuredProject(); as featured) {
+        <article class="project-card featured-project" [attr.aria-label]="featured.title">
+          <div class="card-inner">
+            <!-- Left Info Panel -->
+            <div class="card-content">
+              <div class="project-meta-top">
+                <span class="editorial-badge editorial-badge-accent">{{ featured.badge }}</span>
+                <span class="tech-mono project-index">INDEX // {{ featured.index }}</span>
+              </div>
+
+              <div class="project-title-group">
+                <span class="project-category tech-mono">{{ featured.category }}</span>
+                <h3 class="project-title">{{ featured.title }}</h3>
+                <p class="project-tagline">{{ featured.tagline }}</p>
+              </div>
+
+              <!-- Problem & Solution Statement -->
+              <div class="problem-box">
+                <div class="problem-item">
+                  <span class="label tech-mono">{{ isRtl ? 'التحدي :' : 'CHALLENGE :' }}</span>
+                  <p class="text">{{ featured.problem }}</p>
+                </div>
+                <div class="problem-item">
+                  <span class="label tech-mono">{{ isRtl ? 'الحل الهندسي :' : 'SOLUTION :' }}</span>
+                  <p class="text">{{ featured.solutionSummary }}</p>
+                </div>
+              </div>
+
+              <!-- Tech Tag Cloud -->
+              <div class="project-tags">
+                @for (tag of featured.tags; track tag) {
+                  <span class="editorial-badge">{{ tag }}</span>
+                }
+              </div>
+
+              <!-- Actions & URL statuses -->
+              <div class="project-actions">
+                <button type="button" class="btn btn-primary" (click)="openCaseStudy(featured)">
+                  <span>{{ work.viewCaseStudy }}</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+
+                <span class="tech-mono repo-notice">
+                  <span class="status-dot"></span>
+                  <span>{{ work.configuredNotice }}</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Right Architectural Blueprint Canvas -->
+            <div class="card-canvas architectural-canvas">
+              <div class="canvas-header">
+                <span class="tech-mono canvas-title">SYS.SCHEMATIC // HOMEAI-CORE</span>
+                <span class="tech-mono canvas-mode">ACID VALIDATED</span>
+              </div>
+
+              <div class="canvas-diagram">
+                <!-- Node 1: Vendor Layer -->
+                <div class="diagram-node node-vendor">
+                  <div class="node-badge tech-mono">INP.01</div>
+                  <div class="node-name">Vendor Product Feed</div>
+                  <div class="node-meta tech-mono">Tiered Pricing & Stock</div>
+                </div>
+
+                <div class="diagram-arrow" aria-hidden="true">↓</div>
+
+                <!-- Node 2: Matrix Engine -->
+                <div class="diagram-node node-engine">
+                  <div class="node-badge tech-mono">CORE.02</div>
+                  <div class="node-name">Variant Matrix Engine (ASP.NET)</div>
+                  <div class="node-meta tech-mono">Dimensions × Fabrics × SKUs</div>
+                </div>
+
+                <div class="diagram-arrow" aria-hidden="true">↓</div>
+
+                <!-- Node 3: Split Query Store -->
+                <div class="diagram-node node-store">
+                  <div class="node-badge tech-mono">PERSIST.03</div>
+                  <div class="node-name">SQL Server + EF Core</div>
+                  <div class="node-meta tech-mono">Indexed Views / Split Queries</div>
+                </div>
+              </div>
+
+              <div class="canvas-footer">
+                <span class="tech-mono">CLEAN ARCHITECTURE // REPOSITORY PATTERN</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      }
+
+      <!-- 2. SUPPORTING PROJECTS ROW (Projects 02 and 03) -->
+      <div class="supporting-projects-row">
+        @for (project of supportingProjects(); track project.id) {
+          <article class="project-card supporting-project" [attr.aria-label]="project.title">
+            <div class="card-inner">
+              <div class="project-meta-top">
+                <span class="editorial-badge editorial-badge-accent">{{ project.badge }}</span>
+                <span class="tech-mono project-index">INDEX // {{ project.index }}</span>
+              </div>
+
+              <div class="project-title-group">
+                <span class="project-category tech-mono">{{ project.category }}</span>
+                <h3 class="project-title">{{ project.title }}</h3>
+                <p class="project-tagline">{{ project.tagline }}</p>
+              </div>
+
+              <!-- Supporting Project Canvas Blueprint -->
+              <div class="mini-canvas">
+                <div class="mini-canvas-header tech-mono">
+                  <span>{{ project.id === 'whatsapp-automation' ? 'FLOW // EVENT-DRIVEN' : 'FLOW // ACID LEDGER' }}</span>
+                </div>
+                <div class="mini-canvas-body">
+                  @if (project.id === 'whatsapp-automation') {
+                    <div class="flow-pill-row">
+                      <span class="tech-mono flow-pill">Webhook</span>
+                      <span class="flow-arrow">→</span>
+                      <span class="tech-mono flow-pill">n8n / AI</span>
+                      <span class="flow-arrow">→</span>
+                      <span class="tech-mono flow-pill">CRM Sync</span>
+                    </div>
+                  } @else {
+                    <div class="flow-pill-row">
+                      <span class="tech-mono flow-pill">Terminal Scan</span>
+                      <span class="flow-arrow">→</span>
+                      <span class="tech-mono flow-pill">Row Lock</span>
+                      <span class="flow-arrow">→</span>
+                      <span class="tech-mono flow-pill">Audit Ledger</span>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <!-- Problem Summary -->
+              <p class="project-desc">{{ project.problem }}</p>
+
+              <!-- Tags -->
+              <div class="project-tags">
+                @for (tag of project.tags; track tag) {
+                  <span class="editorial-badge">{{ tag }}</span>
+                }
+              </div>
+
+              <!-- Action -->
+              <div class="project-actions">
+                <button type="button" class="btn btn-secondary" (click)="openCaseStudy(project)">
+                  <span>{{ work.viewCaseStudy }}</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

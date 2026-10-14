@@ -1,0 +1,58 @@
+@let data = langService.data();
+
+<footer class="editorial-footer">
+  <div class="section-divider"></div>
+
+  <div class="container footer-content">
+    <!-- Top row: Monogram & Philosophy -->
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="monogram-badge">
+          <span class="monogram-text">{{ data.monogram }}</span>
+          <span class="monogram-dot" aria-hidden="true"></span>
+        </span>
+        <div class="brand-details">
+          <span class="brand-name">{{ data.name }}</span>
+          <span class="brand-role">{{ data.role }}</span>
+        </div>
+      </div>
+
+      <div class="footer-tagline-box">
+        <p class="footer-tagline">{{ data.footer.tagline }}</p>
+      </div>
+
+      <button type="button" class="btn btn-secondary back-to-top-btn" (click)="scrollToTop()" aria-label="Scroll back to top">
+        <span>{{ data.footer.backToTop }}</span>
+      </button>
+    </div>
+
+    <!-- Middle row: Quick links & Social channels -->
+    <div class="footer-links-row">
+      <div class="footer-status-pill">
+        <span class="status-dot"></span>
+        <span class="tech-mono status-text">{{ data.footer.statusText }}</span>
+      </div>
+
+      <div class="footer-social-links">
+        <a [href]="config.social.github" target="_blank" rel="noopener noreferrer" class="social-link" title="GitHub Profile">
+          <span class="tech-mono">GITHUB //</span>
+          <span>salehmohamed99</span>
+        </a>
+        <a [href]="config.social.linkedin" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn Profile">
+          <span class="tech-mono">LINKEDIN //</span>
+          <span>salehmohamed-dev</span>
+        </a>
+        <a [href]="'mailto:' + config.social.email" class="social-link" title="Direct Email">
+          <span class="tech-mono">EMAIL //</span>
+          <span>{{ config.social.email }}</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom row: Copyright & Credits -->
+    <div class="footer-bottom">
+      <p class="copyright-text">{{ data.footer.copyright }}</p>
+      <p class="credits-text tech-mono">{{ data.footer.designedWith }}</p>
+    </div>
+  </div>
+</footer>

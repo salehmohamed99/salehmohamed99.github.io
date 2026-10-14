@@ -1,0 +1,218 @@
+@let data = langService.data();
+@let contact = data.contact;
+@let isRtl = langService.isRtl();
+
+<section class="editorial-section contact-section" id="contact" aria-label="Contact Saleh Mohamed">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <span class="section-eyebrow">{{ contact.eyebrow }}</span>
+      <h2 class="section-title">{{ contact.title }}</h2>
+      <p class="section-desc">{{ contact.subtitle }}</p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Left Column: Direct Verified Channels & Profile Links -->
+      <div class="channels-column">
+        <div class="channels-card">
+          <div class="channels-header">
+            <span class="tech-mono channels-tag">{{ contact.directChannelsTitle }}</span>
+            <span class="status-dot"></span>
+          </div>
+
+          <p class="channels-hint">{{ contact.directChannelsHint }}</p>
+
+          <div class="channels-list">
+            <!-- Email Channel -->
+            <div class="channel-row">
+              <div class="channel-info">
+                <span class="channel-label tech-mono">{{ contact.emailLabel }}</span>
+                <a [href]="'mailto:' + config.social.email" class="channel-value email-link">
+                  {{ config.social.email }}
+                </a>
+              </div>
+              <button
+                type="button"
+                class="copy-btn tech-mono"
+                (click)="copyEmail()"
+                [title]="isRtl ? 'نسخ البريد الإلكتروني' : 'Copy Email Address'"
+              >
+                {{ copySuccess() ? (isRtl ? 'تم النسخ!' : 'COPIED!') : (isRtl ? 'نسخ' : 'COPY') }}
+              </button>
+            </div>
+
+            <!-- GitHub Channel -->
+            <div class="channel-row">
+              <div class="channel-info">
+                <span class="channel-label tech-mono">{{ contact.githubLabel }}</span>
+                <a
+                  [href]="config.social.github"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="channel-value"
+                >
+                  github.com/salehmohamed99 ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- LinkedIn Channel -->
+            <div class="channel-row">
+              <div class="channel-info">
+                <span class="channel-label tech-mono">{{ contact.linkedinLabel }}</span>
+                <a
+                  [href]="config.social.linkedin"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="channel-value"
+                >
+                  linkedin.com/in/salehmohamed-dev ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- CV Download Channel -->
+            @if (config.social.cvUrl) {
+              <div class="channel-row cv-row">
+                <div class="channel-info">
+                  <span class="channel-label tech-mono">{{ contact.cvLabel }}</span>
+                  <a [href]="config.social.cvUrl" target="_blank" class="channel-value cv-download-link">
+                    {{ isRtl ? 'عرض وتحميل السيرة الذاتية (PDF)' : 'Download Curriculum Vitae (PDF)' }} ↗
+                  </a>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Availability & Location Meta -->
+          <div class="channels-footer">
+            <div class="footer-meta-item">
+              <span class="tech-mono meta-k">{{ isRtl ? 'المنطقة // ' : 'TIMEZONE //' }}</span>
+              <span class="meta-v">{{ config.metadata.timezone }}</span>
+            </div>
+            <div class="footer-meta-item">
+              <span class="tech-mono meta-k">{{ isRtl ? 'الموقع // ' : 'LOCATION //' }}</span>
+              <span class="meta-v">{{ config.metadata.locationCity }}, {{ config.metadata.locationCountry }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Validated Inquiry Form -->
+      <div class="form-column">
+        <div class="form-card">
+          <div class="form-header">
+            <span class="tech-mono form-tag">FORM // INQUIRY-ROUTER</span>
+            <span class="tech-mono form-rule">DIRECT DISPATCH</span>
+          </div>
+
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="inquiry-form" novalidate>
+            <h3 class="form-title">{{ contact.form.title }}</h3>
+
+            <!-- Name Field -->
+            <div class="form-field" [class.has-error]="isFieldInvalid('name')">
+              <label for="contact-name" class="field-label">
+                <span>{{ contact.form.nameLabel }}</span>
+                <span class="required-star">*</span>
+              </label>
+              <input
+                id="contact-name"
+                type="text"
+                formControlName="name"
+                class="field-input"
+                [placeholder]="contact.form.namePlaceholder"
+                autocomplete="name"
+                aria-required="true"
+                [attr.aria-invalid]="isFieldInvalid('name')"
+              />
+              @if (isFieldInvalid('name')) {
+                <span class="field-error-text" role="alert">
+                  {{ isRtl ? 'يرجى إدخال اسمك أو اسم الشركة (حرفين على الأقل)' : 'Please enter your name or company (min 2 characters)' }}
+                </span>
+              }
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-field" [class.has-error]="isFieldInvalid('email')">
+              <label for="contact-email" class="field-label">
+                <span>{{ contact.form.emailLabel }}</span>
+                <span class="required-star">*</span>
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                formControlName="email"
+                class="field-input"
+                [placeholder]="contact.form.emailPlaceholder"
+                autocomplete="email"
+                aria-required="true"
+                [attr.aria-invalid]="isFieldInvalid('email')"
+              />
+              @if (isFieldInvalid('email')) {
+                <span class="field-error-text" role="alert">
+                  {{ isRtl ? 'يرجى إدخال بريد إلكتروني صالح للمراسلة' : 'Please provide a valid email address' }}
+                </span>
+              }
+            </div>
+
+            <!-- Inquiry Type -->
+            <div class="form-field">
+              <label for="contact-type" class="field-label">
+                <span>{{ contact.form.typeLabel }}</span>
+              </label>
+              <select id="contact-type" formControlName="inquiryType" class="field-select">
+                @for (type of contact.form.types; track type.value) {
+                  <option [value]="type.value">{{ type.label }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- Message Field -->
+            <div class="form-field" [class.has-error]="isFieldInvalid('message')">
+              <label for="contact-message" class="field-label">
+                <span>{{ contact.form.messageLabel }}</span>
+                <span class="required-star">*</span>
+              </label>
+              <textarea
+                id="contact-message"
+                formControlName="message"
+                rows="4"
+                class="field-textarea"
+                [placeholder]="contact.form.messagePlaceholder"
+                aria-required="true"
+                [attr.aria-invalid]="isFieldInvalid('message')"
+              ></textarea>
+              @if (isFieldInvalid('message')) {
+                <span class="field-error-text" role="alert">
+                  {{ isRtl ? 'يرجى كتابة رسالة توضيحية (10 أحرف على الأقل)' : 'Please write a message with at least 10 characters' }}
+                </span>
+              }
+            </div>
+
+            <!-- Submission Notice -->
+            <p class="mailto-notice tech-mono">
+              {{ contact.form.mailtoPrompt }}
+            </p>
+
+            @if (submissionCompleted()) {
+              <div class="submission-alert tech-mono" role="status">
+                <span class="status-dot"></span>
+                <span>{{ contact.form.successMessage }}</span>
+              </div>
+            }
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              class="btn btn-primary submit-btn"
+              [disabled]="isSubmitting()"
+            >
+              <span>{{ isSubmitting() ? contact.form.submittingButton : contact.form.submitButton }}</span>
+              <span class="submit-arrow" aria-hidden="true">↗</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

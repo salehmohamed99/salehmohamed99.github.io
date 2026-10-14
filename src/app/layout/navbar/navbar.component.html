@@ -1,0 +1,158 @@
+@let data = langService.data();
+@let isDark = themeService.isDark();
+@let isRtl = langService.isRtl();
+
+<header class="editorial-nav" [class.is-scrolled]="isScrolled()">
+  <div class="nav-container">
+    <!-- Brand / Monogram -->
+    <a href="#" class="nav-brand" (click)="onNavClick('#')" aria-label="Saleh Mohamed — Home">
+      <span class="monogram-badge">
+        <span class="monogram-text">{{ data.monogram }}</span>
+        <span class="monogram-dot" aria-hidden="true"></span>
+      </span>
+      <div class="brand-text">
+        <span class="brand-name">{{ data.name }}</span>
+        <span class="brand-sub">{{ isRtl ? 'مهندس برمجيات' : 'SOFTWARE ENGINEER' }}</span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <nav class="desktop-nav" aria-label="Main Navigation">
+      <ul class="nav-list">
+        @for (item of data.nav; track item.id; let idx = $index) {
+          <li class="nav-item">
+            <a [href]="item.href" class="nav-link" (click)="onNavClick(item.href)">
+              <span class="nav-index">0{{ idx + 1 }}</span>
+              <span class="nav-label">{{ item.label }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <!-- Controls: Language Toggle + Theme Toggle + Mobile Menu Button -->
+    <div class="nav-controls">
+      <!-- Language Toggle -->
+      <button
+        type="button"
+        class="control-btn lang-btn"
+        (click)="langService.toggleLanguage()"
+        [attr.aria-label]="isRtl ? 'Switch to English' : 'التحويل للغة العربية'"
+        title="Toggle Language / تبديل اللغة"
+      >
+        <span class="lang-tag" [class.is-active]="!isRtl">EN</span>
+        <span class="lang-divider">/</span>
+        <span class="lang-tag" [class.is-active]="isRtl">AR</span>
+      </button>
+
+      <!-- Theme Toggle -->
+      <button
+        type="button"
+        class="control-btn theme-btn"
+        (click)="themeService.toggleTheme()"
+        [attr.aria-label]="isDark ? 'Switch to Light Theme' : 'Switch to Dark Theme'"
+        [title]="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+      >
+        @if (isDark) {
+          <!-- Sun Icon for switching to light -->
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        } @else {
+          <!-- Moon Icon for switching to dark -->
+          <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        }
+      </button>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        type="button"
+        class="mobile-toggle-btn"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="hamburger-line" [class.open]="mobileMenuOpen()"></span>
+        <span class="hamburger-line" [class.open]="mobileMenuOpen()"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Overlay -->
+  @if (mobileMenuOpen()) {
+    <div class="mobile-drawer-backdrop" (click)="closeMobileMenu()" aria-hidden="true"></div>
+    <div class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-header">
+        <div class="mobile-brand">
+          <span class="monogram-badge sm">
+            <span>{{ data.monogram }}</span>
+          </span>
+          <span class="mobile-brand-name">{{ data.name }}</span>
+        </div>
+        <button
+          type="button"
+          class="close-drawer-btn"
+          (click)="closeMobileMenu()"
+          aria-label="Close menu"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav">
+        <ul class="mobile-nav-list">
+          @for (item of data.nav; track item.id; let idx = $index) {
+            <li class="mobile-nav-item">
+              <a
+                [href]="item.href"
+                class="mobile-nav-link"
+                (click)="onNavClick(item.href)"
+              >
+                <span class="mobile-nav-index">0{{ idx + 1 }} //</span>
+                <span class="mobile-nav-label">{{ item.label }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="mobile-drawer-footer">
+        <div class="mobile-status">
+          <span class="status-dot"></span>
+          <span>{{ data.hero.availability.status }}</span>
+        </div>
+        <div class="mobile-controls-row">
+          <button
+            type="button"
+            class="control-btn lang-btn"
+            (click)="langService.toggleLanguage()"
+          >
+            <span>Language: </span>
+            <strong class="lang-active-label">{{ isRtl ? 'العربية' : 'English' }}</strong>
+          </button>
+          <button
+            type="button"
+            class="control-btn theme-btn-row"
+            (click)="themeService.toggleTheme()"
+          >
+            <span>Theme: </span>
+            <strong class="theme-active-label">{{ isDark ? 'Dark' : 'Light' }}</strong>
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</header>

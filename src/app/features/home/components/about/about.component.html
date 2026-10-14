@@ -1,0 +1,72 @@
+@let data = langService.data();
+@let about = data.about;
+@let isRtl = langService.isRtl();
+
+<section class="editorial-section about-section" id="about" aria-label="About Saleh Mohamed">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <span class="section-eyebrow">{{ about.eyebrow }}</span>
+      <h2 class="section-title">{{ about.title }}</h2>
+    </div>
+
+    <!-- Main Editorial Layout: Bio Narrative + Core Values & Toolkit -->
+    <div class="about-grid">
+      <!-- Left Narrative Column -->
+      <div class="about-narrative">
+        <p class="lead-paragraph">{{ about.leadParagraph }}</p>
+
+        <div class="body-paragraphs">
+          @for (p of about.bodyParagraphs; track $index) {
+            <p class="body-p">{{ p }}</p>
+          }
+        </div>
+
+        <!-- Core Values Box -->
+        <div class="values-block">
+          <div class="values-header">
+            <span class="tech-mono">{{ isRtl ? 'المبادئ الهندسية الأساسية // ' : 'CORE ENGINEERING VALUES //' }}</span>
+          </div>
+          <div class="values-list">
+            @for (val of about.coreValues; track val.title) {
+              <div class="value-item">
+                <span class="value-title">{{ val.title }}</span>
+                <p class="value-desc">{{ val.description }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Technical Toolkit Specification -->
+      <div class="about-toolkit">
+        <div class="toolkit-panel">
+          <div class="toolkit-header">
+            <span class="tech-mono toolkit-tag">SYS.TOOLKIT // SPECS</span>
+            <span class="tech-mono toolkit-status">ACTIVE STACK</span>
+          </div>
+
+          <div class="toolkit-body">
+            @for (cat of about.toolkit; track cat.category; let idx = $index) {
+              <div class="toolkit-category">
+                <div class="cat-title-row">
+                  <span class="cat-idx tech-mono">0{{ idx + 1 }} //</span>
+                  <span class="cat-name tech-mono">{{ cat.category }}</span>
+                </div>
+                <div class="cat-items">
+                  @for (item of cat.items; track $index) {
+                    <span class="item-tag tech-mono">{{ item }}</span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+          <div class="toolkit-footer">
+            <span class="tech-mono footer-note">PRACTICAL TOOLS // MEASURED ARCHITECTURES</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

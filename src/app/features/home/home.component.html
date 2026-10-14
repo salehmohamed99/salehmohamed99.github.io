@@ -1,0 +1,42 @@
+<main class="home-main">
+  <!-- Hero Section (Split Layout) -->
+  <app-hero></app-hero>
+
+  <!-- Editorial Section Divider -->
+  <div class="section-divider"></div>
+
+  <!-- Selected Work (Asymmetric Grid) -->
+  <app-selected-work (viewCaseStudy)="openCaseStudy($event)"></app-selected-work>
+
+  <!-- Editorial Section Divider -->
+  <div class="section-divider"></div>
+
+  <!-- Engineering Approach / Expertise -->
+  <app-engineering-approach></app-engineering-approach>
+
+  <!-- Editorial Section Divider -->
+  <div class="section-divider"></div>
+
+  <!-- Services -->
+  <app-services></app-services>
+
+  <!-- Editorial Section Divider -->
+  <div class="section-divider"></div>
+
+  <!-- About -->
+  <app-about></app-about>
+
+  <!-- Editorial Section Divider -->
+  <div class="section-divider"></div>
+
+  <!-- Contact -->
+  <app-contact></app-contact>
+
+  <!-- Interactive Case Study Drawer Modal -->
+  @if (activeCaseStudy(); as activeProj) {
+    <app-case-study-modal
+      [project]="activeProj"
+      (close)="closeCaseStudy()"
+    ></app-case-study-modal>
+  }
+</main>
