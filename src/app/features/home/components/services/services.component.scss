@@ -2,109 +2,85 @@
   background-color: var(--bg-primary);
 }
 
-.target-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  padding: 0.5rem 0.875rem;
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: 2px;
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-}
-
-.services-grid {
+.services-editorial-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 2rem;
 
   @media (min-width: 768px) {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  @media (min-width: 1100px) {
+  @media (min-width: 1080px) {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-.service-card {
+.service-editorial-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 2px;
-  padding: clamp(1.35rem, 3vw, 1.85rem);
+  border-radius: 6px;
+  padding: clamp(1.75rem, 3.5vw, 2.25rem);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
-  transition: all 0.25s ease;
+  gap: 1.25rem;
+  transition: border-color 0.25s ease;
 
   &:hover {
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-card);
+    border-color: var(--border-medium);
   }
 
-  /* Make last card or 5th card span 2 cols on wide screen if needed */
+  /* Give 5th card balanced span on 3-col grids */
   &:last-child {
-    @media (min-width: 1100px) {
+    @media (min-width: 1080px) {
       grid-column: span 2;
     }
   }
 }
 
-.service-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  .service-idx {
-    font-size: 0.725rem;
-    font-weight: 700;
-    color: var(--accent-lime);
-    letter-spacing: 0.05em;
-  }
-}
-
-.service-title-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-
-  .service-title {
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    line-height: 1.3;
-  }
-
-  .service-scope {
-    font-size: 0.725rem;
-    color: var(--text-muted);
-  }
-}
-
-.service-value {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
-  flex: 1;
-}
-
-.deliverables-block {
+.service-top-row {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 0.875rem;
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: 2px;
 
-  .deliverables-heading {
-    font-size: 0.675rem;
+  .service-num {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
     font-weight: 700;
     color: var(--accent-lime);
+    line-height: 1;
+  }
+
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+}
+
+.service-desc {
+  font-size: 0.925rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.service-deliverables {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-subtle);
+
+  .deliverables-title {
+    font-size: 0.775rem;
+    font-weight: 600;
+    text-transform: uppercase;
     letter-spacing: 0.06em;
+    color: var(--text-muted);
   }
 
   .deliverables-list {
@@ -116,13 +92,13 @@
 
   .deliverable-item {
     display: flex;
-    align-items: flex-start;
+    align-items: baseline;
     gap: 0.5rem;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     color: var(--text-primary);
-    line-height: 1.4;
+    line-height: 1.45;
 
-    .item-mark {
+    .bullet {
       color: var(--accent-lime);
       font-weight: 700;
       flex-shrink: 0;
@@ -130,25 +106,33 @@
   }
 }
 
-.service-action {
+.service-cta {
   padding-top: 0.5rem;
 
-  .service-inquire-btn {
-    width: 100%;
-    justify-content: space-between;
-    font-size: 0.75rem;
-    padding-inline: 0.875rem;
+  .service-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    transition: color 0.2s ease;
 
-    .inquire-arrow {
+    .link-arrow {
+      color: var(--accent-lime);
       transition: transform 0.2s ease;
     }
 
-    &:hover .inquire-arrow {
-      transform: translateX(4px);
+    &:hover {
+      color: var(--accent-lime);
+
+      .link-arrow {
+        transform: translateX(4px);
+      }
     }
   }
 }
 
-[dir='rtl'] .service-action .service-inquire-btn:hover .inquire-arrow {
+[dir='rtl'] .service-cta .service-link-btn:hover .link-arrow {
   transform: translateX(-4px);
 }

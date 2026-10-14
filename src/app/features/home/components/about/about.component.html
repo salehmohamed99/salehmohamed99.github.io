@@ -2,7 +2,7 @@
 @let about = data.about;
 @let isRtl = langService.isRtl();
 
-<section class="editorial-section about-section" id="about" aria-label="About Saleh Mohamed">
+<section class="editorial-section about-section" id="about" aria-label="About">
   <div class="container">
     <!-- Section Header -->
     <div class="section-header">
@@ -10,60 +10,47 @@
       <h2 class="section-title">{{ about.title }}</h2>
     </div>
 
-    <!-- Main Editorial Layout: Bio Narrative + Core Values & Toolkit -->
-    <div class="about-grid">
+    <!-- Editorial 2-Column Composition -->
+    <div class="about-composition">
       <!-- Left Narrative Column -->
-      <div class="about-narrative">
-        <p class="lead-paragraph">{{ about.leadParagraph }}</p>
+      <div class="about-text-column">
+        <p class="about-lead">{{ about.leadParagraph }}</p>
 
-        <div class="body-paragraphs">
+        <div class="about-narrative-flow">
           @for (p of about.bodyParagraphs; track $index) {
-            <p class="body-p">{{ p }}</p>
+            <p class="narrative-paragraph">{{ p }}</p>
           }
         </div>
 
-        <!-- Core Values Box -->
-        <div class="values-block">
-          <div class="values-header">
-            <span class="tech-mono">{{ isRtl ? 'المبادئ الهندسية الأساسية // ' : 'CORE ENGINEERING VALUES //' }}</span>
-          </div>
-          <div class="values-list">
-            @for (val of about.coreValues; track val.title) {
-              <div class="value-item">
-                <span class="value-title">{{ val.title }}</span>
-                <p class="value-desc">{{ val.description }}</p>
-              </div>
-            }
-          </div>
+        <!-- Authentic Core Values -->
+        <div class="values-flow">
+          @for (val of about.coreValues; track val.title) {
+            <div class="value-unit">
+              <span class="value-heading">{{ val.title }}</span>
+              <p class="value-text">{{ val.description }}</p>
+            </div>
+          }
         </div>
       </div>
 
-      <!-- Right Column: Technical Toolkit Specification -->
-      <div class="about-toolkit">
-        <div class="toolkit-panel">
-          <div class="toolkit-header">
-            <span class="tech-mono toolkit-tag">SYS.TOOLKIT // SPECS</span>
-            <span class="tech-mono toolkit-status">ACTIVE STACK</span>
+      <!-- Right Column: Clean Technical Foundation -->
+      <div class="about-foundation-column">
+        <div class="foundation-card">
+          <div class="foundation-header">
+            <span class="foundation-label">{{ isRtl ? 'المنظومة التقنية' : 'Technical Foundation' }}</span>
           </div>
 
-          <div class="toolkit-body">
-            @for (cat of about.toolkit; track cat.category; let idx = $index) {
-              <div class="toolkit-category">
-                <div class="cat-title-row">
-                  <span class="cat-idx tech-mono">0{{ idx + 1 }} //</span>
-                  <span class="cat-name tech-mono">{{ cat.category }}</span>
-                </div>
-                <div class="cat-items">
+          <div class="foundation-groups">
+            @for (cat of about.toolkit; track cat.category) {
+              <div class="foundation-group">
+                <span class="group-title">{{ cat.category }}</span>
+                <div class="group-tags">
                   @for (item of cat.items; track $index) {
-                    <span class="item-tag tech-mono">{{ item }}</span>
+                    <span class="editorial-tag">{{ item }}</span>
                   }
                 </div>
               </div>
             }
-          </div>
-
-          <div class="toolkit-footer">
-            <span class="tech-mono footer-note">PRACTICAL TOOLS // MEASURED ARCHITECTURES</span>
           </div>
         </div>
       </div>

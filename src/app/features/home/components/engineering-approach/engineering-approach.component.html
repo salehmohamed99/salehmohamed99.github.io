@@ -1,9 +1,8 @@
 @let data = langService.data();
 @let expertise = data.expertiseHeader;
 @let pillars = data.approachPillars;
-@let isRtl = langService.isRtl();
 
-<section class="editorial-section approach-section" id="expertise" aria-label="Engineering Approach and Expertise">
+<section class="editorial-section expertise-section" id="expertise" aria-label="Engineering Approach">
   <div class="container">
     <!-- Section Header -->
     <div class="section-header">
@@ -12,42 +11,40 @@
       <p class="section-desc">{{ expertise.description }}</p>
     </div>
 
-    <!-- Editorial Pillars Stack -->
-    <div class="pillars-stack">
-      @for (pillar of pillars; track pillar.number) {
-        <article class="pillar-card" [attr.aria-label]="pillar.title">
-          <div class="pillar-header-row">
-            <div class="pillar-index-group">
-              <span class="tech-mono pillar-num">SYS.{{ pillar.number }}</span>
-              <div class="pillar-titles">
-                <h3 class="pillar-title">{{ pillar.title }}</h3>
-                <span class="pillar-focus tech-mono">{{ pillar.focus }}</span>
-              </div>
-            </div>
-            <div class="pillar-snippet-badge tech-mono">
-              <span class="status-dot"></span>
-              <span>{{ pillar.techSnippet }}</span>
-            </div>
+    <!-- Editorial Pillars Flow -->
+    <div class="expertise-flow">
+      @for (pillar of pillars; track pillar.number; let last = $last) {
+        <article class="expertise-row" [attr.aria-label]="pillar.title">
+          <!-- Col 1: Index & Title -->
+          <div class="row-header">
+            <span class="pillar-num">{{ pillar.number }}</span>
+            <h3 class="pillar-title">{{ pillar.title }}</h3>
           </div>
 
-          <div class="pillar-body">
+          <!-- Col 2: Approach Summary & Principles -->
+          <div class="row-content">
             <p class="pillar-summary">{{ pillar.summary }}</p>
 
-            <div class="principles-box">
-              <span class="tech-mono principles-header">
-                {{ isRtl ? 'المبادئ والمعايير التطبيقية // ' : 'CORE ENGINEERING PRACTICES //' }}
-              </span>
-              <ul class="principles-grid">
-                @for (principle of pillar.principles; track $index) {
-                  <li class="principle-item">
-                    <span class="lime-bullet" aria-hidden="true">↳</span>
-                    <span>{{ principle }}</span>
-                  </li>
-                }
-              </ul>
+            <ul class="principles-list">
+              @for (principle of pillar.principles; track $index) {
+                <li class="principle-item">
+                  <span class="principle-bullet" aria-hidden="true">—</span>
+                  <span>{{ principle }}</span>
+                </li>
+              }
+            </ul>
+
+            <div class="technologies-row">
+              @for (tech of pillar.technologies; track $index) {
+                <span class="editorial-tag">{{ tech }}</span>
+              }
             </div>
           </div>
         </article>
+
+        @if (!last) {
+          <div class="row-divider" aria-hidden="true"></div>
+        }
       }
     </div>
   </div>

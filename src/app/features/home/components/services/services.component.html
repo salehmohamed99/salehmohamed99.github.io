@@ -3,51 +3,42 @@
 @let services = data.services;
 @let isRtl = langService.isRtl();
 
-<section class="editorial-section services-section" id="services" aria-label="Professional Services">
+<section class="editorial-section services-section" id="services" aria-label="Services">
   <div class="container">
     <!-- Section Header -->
     <div class="section-header">
       <span class="section-eyebrow">{{ header.eyebrow }}</span>
       <h2 class="section-title">{{ header.title }}</h2>
       <p class="section-desc">{{ header.description }}</p>
-      <div class="target-note tech-mono">
-        <span class="status-dot"></span>
-        <span>{{ header.targetAudienceNote }}</span>
-      </div>
     </div>
 
-    <!-- Services Grid -->
-    <div class="services-grid">
+    <!-- Services Editorial Grid -->
+    <div class="services-editorial-grid">
       @for (service of services; track service.index) {
-        <article class="service-card" [attr.aria-label]="service.title">
-          <div class="service-top">
-            <span class="tech-mono service-idx">SERVICE // {{ service.index }}</span>
-            <span class="editorial-badge editorial-badge-accent">{{ service.badge }}</span>
-          </div>
-
-          <div class="service-title-block">
+        <article class="service-editorial-card" [attr.aria-label]="service.title">
+          <div class="service-top-row">
+            <span class="service-num">{{ service.index }}</span>
             <h3 class="service-title">{{ service.title }}</h3>
-            <span class="service-scope tech-mono">{{ service.scope }}</span>
           </div>
 
-          <p class="service-value">{{ service.valueProposition }}</p>
+          <p class="service-desc">{{ service.description }}</p>
 
-          <div class="deliverables-block">
-            <span class="deliverables-heading tech-mono">{{ isRtl ? 'المخرجات الهندسية // ' : 'TYPICAL DELIVERABLES //' }}</span>
+          <div class="service-deliverables">
+            <span class="deliverables-title">{{ isRtl ? 'المخرجات الرئيسية' : 'Key Deliverables' }}</span>
             <ul class="deliverables-list">
               @for (item of service.deliverables; track $index) {
                 <li class="deliverable-item">
-                  <span class="item-mark" aria-hidden="true">+</span>
+                  <span class="bullet" aria-hidden="true">•</span>
                   <span>{{ item }}</span>
                 </li>
               }
             </ul>
           </div>
 
-          <div class="service-action">
-            <button type="button" class="btn btn-secondary service-inquire-btn" (click)="scrollToContact()">
-              <span>{{ isRtl ? 'طلب هذا العمل الهندسي' : 'Inquire About This Service' }}</span>
-              <span class="inquire-arrow" aria-hidden="true">→</span>
+          <div class="service-cta">
+            <button type="button" class="service-link-btn" (click)="scrollToContact()">
+              <span>{{ isRtl ? 'طلب الخدمة أو الاستفسار' : 'Inquire About This Service' }}</span>
+              <span class="link-arrow" aria-hidden="true">→</span>
             </button>
           </div>
         </article>

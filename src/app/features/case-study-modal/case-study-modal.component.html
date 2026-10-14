@@ -5,59 +5,58 @@
   <div class="modal-drawer">
     <!-- Modal Header -->
     <div class="modal-header">
-      <div class="header-tags">
-        <span class="editorial-badge editorial-badge-accent">{{ project.badge || 'SYSTEM ARCHITECTURE' }}</span>
-        <span class="tech-mono index-tag">SYS.INDEX // {{ project.index }}</span>
+      <div class="header-info">
+        <span class="project-num">{{ project.index }}</span>
+        <span class="sep">/</span>
+        <span class="project-cat">{{ project.category }}</span>
       </div>
 
       <button type="button" class="close-btn" (click)="closeModal()" aria-label="Close Case Study">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
     </div>
 
-    <!-- Modal Scroll Content -->
+    <!-- Modal Content -->
     <div class="modal-body">
-      <!-- Title & Category -->
-      <div class="project-intro">
-        <span class="category-eyebrow">{{ project.category }}</span>
+      <!-- Title & Summary -->
+      <div class="project-heading-block">
         <h2 class="project-title">{{ project.title }}</h2>
         <p class="project-tagline">{{ project.tagline }}</p>
       </div>
 
-      <!-- Quick Tech Badges -->
+      <!-- Tech Tags -->
       <div class="tech-tags-cloud">
         @for (tag of project.tags; track $index) {
-          <span class="editorial-badge">{{ tag }}</span>
+          <span class="editorial-tag">{{ tag }}</span>
         }
       </div>
 
       <div class="modal-divider"></div>
 
-      <!-- Challenge / Problem -->
+      <!-- Challenge -->
       <section class="modal-section">
-        <div class="section-label-group">
-          <span class="tech-mono label-index">01 //</span>
-          <h3 class="label-heading">{{ isRtl ? 'التحدي الهندسي ومتطلبات النظام' : 'Architectural Challenge & Context' }}</h3>
+        <div class="section-title-line">
+          <span class="section-idx">01</span>
+          <h3 class="section-heading">{{ isRtl ? 'التحدي الهندسي ومتطلبات النظام' : 'Architectural Challenge & Context' }}</h3>
         </div>
-        <p class="section-paragraph">{{ cs.challenge }}</p>
+        <p class="section-text">{{ cs.challenge }}</p>
       </section>
 
-      <!-- Solution Architecture -->
+      <!-- Solution -->
       <section class="modal-section">
-        <div class="section-label-group">
-          <span class="tech-mono label-index">02 //</span>
-          <h3 class="label-heading">{{ isRtl ? 'الحل المعماري والتنفيذ البرمجي' : 'Architectural Solution & Design' }}</h3>
+        <div class="section-title-line">
+          <span class="section-idx">02</span>
+          <h3 class="section-heading">{{ isRtl ? 'الحل المعماري والتنفيذ البرمجي' : 'Architectural Solution & Design' }}</h3>
         </div>
-        <p class="section-paragraph">{{ cs.solution }}</p>
+        <p class="section-text">{{ cs.solution }}</p>
 
-        <!-- Architecture Highlights Cards -->
+        <!-- Highlights -->
         <div class="highlights-grid">
-          @for (item of cs.architectureHighlights; track item.title; let i = $index) {
+          @for (item of cs.architectureHighlights; track item.title) {
             <div class="highlight-card">
-              <span class="tech-mono highlight-num">SPEC.0{{ i + 1 }}</span>
               <h4 class="highlight-title">{{ item.title }}</h4>
               <p class="highlight-desc">{{ item.description }}</p>
             </div>
@@ -65,27 +64,27 @@
         </div>
       </section>
 
-      <!-- Key Engineering Decisions -->
+      <!-- Key Decisions -->
       <section class="modal-section">
-        <div class="section-label-group">
-          <span class="tech-mono label-index">03 //</span>
-          <h3 class="label-heading">{{ isRtl ? 'القرارات المعمارية الرئيسية' : 'Key Engineering Trade-offs & Decisions' }}</h3>
+        <div class="section-title-line">
+          <span class="section-idx">03</span>
+          <h3 class="section-heading">{{ isRtl ? 'القرارات المعمارية الرئيسية' : 'Key Engineering Trade-offs' }}</h3>
         </div>
         <ul class="decisions-list">
           @for (decision of cs.keyDecisions; track $index) {
             <li class="decision-item">
-              <span class="bullet-arrow">→</span>
+              <span class="bullet" aria-hidden="true">—</span>
               <span>{{ decision }}</span>
             </li>
           }
         </ul>
       </section>
 
-      <!-- Detailed Tech Stack Breakdown -->
+      <!-- Tech Stack Breakdown -->
       <section class="modal-section">
-        <div class="section-label-group">
-          <span class="tech-mono label-index">04 //</span>
-          <h3 class="label-heading">{{ isRtl ? 'المنظومة التقنية المفصلة' : 'Detailed Component Stack' }}</h3>
+        <div class="section-title-line">
+          <span class="section-idx">04</span>
+          <h3 class="section-heading">{{ isRtl ? 'المنظومة التقنية المفصلة' : 'Component Stack' }}</h3>
         </div>
         <div class="stack-categories">
           @for (cat of cs.techStackDetailed; track cat.category) {
@@ -93,7 +92,7 @@
               <span class="stack-cat-title">{{ cat.category }}</span>
               <div class="stack-items">
                 @for (tech of cat.items; track $index) {
-                  <span class="tech-mono stack-item-pill">{{ tech }}</span>
+                  <span class="editorial-tag">{{ tech }}</span>
                 }
               </div>
             </div>
@@ -103,17 +102,14 @@
 
       <!-- Takeaways -->
       <div class="takeaways-box">
-        <div class="takeaways-header">
-          <span class="status-dot"></span>
-          <span class="tech-mono takeaways-title">{{ isRtl ? 'الخلاصة الهندسية والنتائج' : 'ENGINEERING TAKEAWAY' }}</span>
-        </div>
+        <span class="takeaways-label">{{ isRtl ? 'الخلاصة الهندسية' : 'Engineering Takeaway' }}</span>
         <p class="takeaways-text">{{ cs.takeaways }}</p>
       </div>
 
       <!-- Action Footer -->
-      <div class="modal-footer-actions">
+      <div class="modal-footer">
         <button type="button" class="btn btn-secondary" (click)="closeModal()">
-          <span>{{ isRtl ? 'إغلاق التفاصيل' : 'Close Specification' }}</span>
+          <span>{{ isRtl ? 'إغلاق التفاصيل' : 'Close Case Study' }}</span>
         </button>
       </div>
     </div>

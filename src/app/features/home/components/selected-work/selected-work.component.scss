@@ -2,232 +2,200 @@
   background-color: var(--bg-primary);
 }
 
-.asymmetric-grid {
+.editorial-work-grid {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 2.5rem;
 }
 
-/* Base Project Card */
-.project-card {
+/* 1. Featured Dominant Project Card */
+.featured-project-card {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-medium);
-  border-radius: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
   box-shadow: var(--shadow-card);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
   overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 
   &:hover {
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-modal);
+    border-color: var(--border-medium);
   }
-}
 
-/* 1. Featured Dominant Project */
-.featured-project {
-  border-inline-start: 4px solid var(--accent-lime);
-
-  .card-inner {
+  .card-body {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem;
-    padding: clamp(1.75rem, 4vw, 3rem);
+    gap: 2.5rem;
+    padding: clamp(2rem, 4vw, 3.25rem);
 
     @media (min-width: 992px) {
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1.2fr 0.95fr;
       align-items: center;
     }
   }
-
-  .project-title {
-    font-family: var(--font-display);
-    font-size: clamp(1.65rem, 3vw, 2.35rem);
-    font-weight: 700;
-    line-height: 1.15;
-    color: var(--text-primary);
-    margin-block: 0.35rem 0.5rem;
-  }
 }
 
-.card-content {
+.card-narrative {
   display: flex;
   flex-direction: column;
-  gap: 1.35rem;
+  gap: 1.25rem;
 }
 
-.project-meta-top {
+.project-meta-line {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
   gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
 
   .project-index {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-  }
-}
-
-.project-title-group {
-  .project-category {
-    font-size: 0.725rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
     color: var(--accent-lime);
-    text-transform: uppercase;
+    font-weight: 700;
   }
 
-  .project-tagline {
-    font-size: 1.05rem;
-    color: var(--text-secondary);
-    line-height: 1.45;
+  .meta-slash {
+    color: var(--border-medium);
+  }
+
+  .project-category {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
 }
 
-.problem-box {
+.project-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.project-tagline {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.project-context {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
-  padding: 1rem 1.15rem;
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: 2px;
+  gap: 0.75rem;
 
-  .problem-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-
-    .label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--accent-lime);
-      letter-spacing: 0.05em;
-    }
-
-    .text {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
+  .context-paragraph {
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
   }
 }
 
-.project-tags {
+.project-tags-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
 }
 
-.project-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding-top: 0.25rem;
+.project-action-row {
+  padding-top: 0.5rem;
 
-  .btn-arrow {
+  .arrow-glyph {
     transition: transform 0.2s ease;
   }
 
-  .btn:hover .btn-arrow {
+  .btn-primary:hover .arrow-glyph {
     transform: translateX(4px);
   }
+}
 
-  .repo-notice {
-    display: inline-flex;
+[dir='rtl'] .project-action-row .btn-primary:hover .arrow-glyph {
+  transform: translateX(-4px);
+}
+
+/* Featured Visual Canvas (Editorial Specimen Card) */
+.card-visual {
+  width: 100%;
+}
+
+.visual-canvas-inner {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  .canvas-top-bar {
+    display: flex;
     align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+
+    .canvas-tag {
+      color: var(--accent-lime);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  }
+
+  .canvas-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .canvas-headline {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .canvas-sub {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+  }
+
+  .canvas-disciplines {
+    display: flex;
+    flex-direction: column;
     gap: 0.5rem;
+    padding-top: 0.5rem;
+
+    .discipline-line {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+
+      .disc-label {
+        font-weight: 600;
+        color: var(--text-primary);
+        min-width: 90px;
+      }
+
+      .disc-val {
+        color: var(--text-secondary);
+      }
+    }
+  }
+
+  .canvas-bottom-bar {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
     font-size: 0.725rem;
     color: var(--text-muted);
   }
 }
 
-[dir='rtl'] .project-actions .btn:hover .btn-arrow {
-  transform: translateX(-4px);
-}
-
-/* Architectural Canvas Blueprint */
-.architectural-canvas {
-  background-color: var(--code-bg);
-  border: 1px solid var(--code-border);
-  border-radius: 3px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-
-  .canvas-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.75rem 1rem;
-    background-color: var(--bg-surface-elevated);
-    border-bottom: 1px solid var(--border-subtle);
-    font-size: 0.7rem;
-    color: var(--text-muted);
-  }
-
-  .canvas-diagram {
-    padding: 1.5rem 1rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .diagram-node {
-    width: 100%;
-    max-width: 320px;
-    padding: 0.75rem 1rem;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-medium);
-    border-radius: 2px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    position: relative;
-
-    .node-badge {
-      font-size: 0.625rem;
-      color: var(--accent-lime);
-      font-weight: 700;
-      letter-spacing: 0.05em;
-    }
-
-    .node-name {
-      font-family: var(--font-body);
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .node-meta {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
-  }
-
-  .diagram-arrow {
-    font-family: var(--font-mono);
-    color: var(--accent-lime);
-    font-weight: 700;
-    font-size: 0.9rem;
-    line-height: 1;
-  }
-
-  .canvas-footer {
-    padding: 0.625rem 1rem;
-    background-color: var(--bg-surface-elevated);
-    border-top: 1px solid var(--border-subtle);
-    font-size: 0.65rem;
-    color: var(--text-muted);
-    text-align: center;
-  }
-}
-
 /* 2. Supporting Projects Grid */
-.supporting-projects-row {
+.supporting-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
@@ -237,72 +205,79 @@
   }
 }
 
-.supporting-project {
-  .card-inner {
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    height: 100%;
+.supporting-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s ease;
+
+  &:hover {
+    border-color: var(--border-medium);
   }
 
-  .project-title {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-block: 0.25rem 0.35rem;
-  }
-
-  .project-desc {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    line-height: 1.55;
-    flex: 1;
+  &.alt-variant {
+    background-color: var(--bg-surface);
   }
 }
 
-/* Mini Flow Canvas */
-.mini-canvas {
-  background-color: var(--code-bg);
-  border: 1px solid var(--code-border);
-  border-radius: 2px;
-  overflow: hidden;
+.supporting-card-inner {
+  padding: clamp(1.75rem, 3.5vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  height: 100%;
 
-  .mini-canvas-header {
-    padding: 0.4rem 0.75rem;
-    background-color: var(--bg-surface-elevated);
-    border-bottom: 1px solid var(--border-subtle);
-    font-size: 0.65rem;
-    color: var(--text-muted);
-    letter-spacing: 0.05em;
-  }
-
-  .mini-canvas-body {
-    padding: 0.75rem;
-    display: flex;
-    justify-content: center;
-  }
-
-  .flow-pill-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .flow-pill {
-    font-size: 0.7rem;
-    padding: 0.2rem 0.5rem;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: 2px;
+  .supporting-title {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.25;
     color: var(--text-primary);
   }
 
-  .flow-arrow {
-    color: var(--accent-lime);
-    font-weight: 700;
-    font-size: 0.8rem;
+  .supporting-tagline {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
   }
+}
+
+.supporting-canvas-snippet {
+  background-color: var(--bg-surface-elevated);
+  border-radius: 4px;
+  padding: 1rem 1.15rem;
+  flex: 1;
+
+  .snippet-kicker {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-lime);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.35rem;
+  }
+
+  .snippet-body {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+}
+
+.supporting-action {
+  padding-top: 0.25rem;
+
+  .arrow-glyph {
+    transition: transform 0.2s ease;
+  }
+
+  .btn-secondary:hover .arrow-glyph {
+    transform: translateX(4px);
+  }
+}
+
+[dir='rtl'] .supporting-action .btn-secondary:hover .arrow-glyph {
+  transform: translateX(-4px);
 }

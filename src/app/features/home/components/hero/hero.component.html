@@ -1,133 +1,66 @@
 @let data = langService.data();
 @let hero = data.hero;
-@let spec = hero.specCard;
-@let isRtl = langService.isRtl();
+@let editorial = hero.editorialCard;
 
-<section class="hero-section" id="hero" aria-label="Hero Section">
+<section class="hero-section" id="hero" aria-label="Introduction">
   <div class="container hero-container">
-    <!-- Left Column: Editorial Headline, Bio, and Direct Action CTAs -->
-    <div class="hero-content">
-      <!-- Eyebrow -->
-      <div class="hero-eyebrow-row">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="hero-eyebrow tech-mono">{{ hero.eyebrow }}</span>
-      </div>
+    <!-- Left Column: Editorial Headline, Bio, and CTAs -->
+    <div class="hero-text-col">
+      <!-- Quiet Eyebrow -->
+      <span class="hero-eyebrow">{{ hero.eyebrow }}</span>
 
-      <!-- Main Headline -->
+      <!-- Expressive Headline -->
       <h1 class="hero-headline">{{ hero.headline }}</h1>
 
-      <!-- Supporting Paragraph -->
+      <!-- Natural Introduction -->
       <p class="hero-supporting">{{ hero.supporting }}</p>
 
-      <!-- CTAs -->
+      <!-- Two Clear CTAs -->
       <div class="hero-actions">
         <button type="button" class="btn btn-primary" (click)="scrollTo('#work')">
           <span>{{ hero.primaryCta }}</span>
-          <span class="cta-arrow" aria-hidden="true">↓</span>
+          <span class="action-icon" aria-hidden="true">↓</span>
         </button>
 
         <button type="button" class="btn btn-secondary" (click)="scrollTo('#contact')">
           <span>{{ hero.secondaryCta }}</span>
         </button>
-
-        @if (config.social.cvUrl) {
-          <a [href]="config.social.cvUrl" target="_blank" class="btn btn-ghost tech-mono cv-btn" title="Download CV">
-            <span>{{ hero.cvCta }}</span>
-            <span class="cta-arrow" aria-hidden="true">↗</span>
-          </a>
-        }
       </div>
 
-      <!-- Availability / Location Metadata Bar -->
-      <div class="hero-meta-panel">
-        <div class="meta-item">
-          <span class="meta-label tech-mono">{{ isRtl ? 'الحالة // ' : 'STATUS //' }}</span>
-          <span class="meta-value">{{ hero.availability.status }}</span>
-        </div>
-        <div class="meta-separator" aria-hidden="true">|</div>
-        <div class="meta-item">
-          <span class="meta-label tech-mono">{{ isRtl ? 'الموقع // ' : 'BASE //' }}</span>
-          <span class="meta-value">{{ hero.availability.location }}</span>
-        </div>
-        <div class="meta-separator" aria-hidden="true">|</div>
-        <div class="meta-item">
-          <span class="meta-label tech-mono">{{ isRtl ? 'النطاق // ' : 'REGION //' }}</span>
-          <span class="meta-value">{{ hero.availability.focus }}</span>
-        </div>
+      <!-- Subtle Supporting Details -->
+      <div class="hero-location-bar">
+        <span class="status-indicator">
+          <span class="dot" aria-hidden="true"></span>
+          <span>{{ hero.availability.status }}</span>
+        </span>
+        <span class="loc-sep" aria-hidden="true">·</span>
+        <span class="loc-text">{{ hero.availability.location }}</span>
       </div>
     </div>
 
-    <!-- Right Column: Engineering Blueprint & Specification Panel -->
-    <div class="hero-spec-col">
-      <div class="spec-panel">
-        <!-- Spec Card Top Bar -->
-        <div class="spec-card-header">
-          <div class="spec-tag-group">
-            <span class="spec-dot" aria-hidden="true"></span>
-            <span class="tech-mono spec-tag">{{ spec.systemTag }}</span>
-          </div>
-          <span class="tech-mono spec-badge-text">{{ spec.architectureBadge }}</span>
-        </div>
+    <!-- Right Column: Editorial Typographic Composition (No Dashboard Card) -->
+    <div class="hero-visual-col" aria-hidden="true">
+      <div class="editorial-art-composition">
+        <!-- Oversized Sculptural Background Monogram -->
+        <div class="ghost-monogram">{{ data.monogram }}</div>
 
-        <div class="spec-card-body">
-          <h2 class="spec-title tech-mono">{{ spec.systemTitle }}</h2>
+        <!-- Foreground Editorial Quote & Focus -->
+        <div class="composition-card">
+          <div class="card-accent-line"></div>
+          <span class="comp-label">{{ editorial.title }}</span>
+          <blockquote class="comp-quote">
+            "{{ editorial.statement }}"
+          </blockquote>
 
-          <!-- Architectural Principles Block -->
-          <div class="spec-block">
-            <div class="block-title-row">
-              <span class="block-num tech-mono">01 //</span>
-              <span class="block-header tech-mono">{{ spec.principlesHeader }}</span>
-            </div>
-            <ul class="principles-list">
-              @for (principle of spec.principles; track $index) {
-                <li class="principle-item">
-                  <span class="lime-mark" aria-hidden="true">■</span>
-                  <span>{{ principle }}</span>
-                </li>
-              }
-            </ul>
+          <div class="comp-focus-areas">
+            @for (area of editorial.focusAreas; track $index) {
+              <span class="comp-focus-item">{{ area }}</span>
+            }
           </div>
 
-          <!-- Core Stack Block -->
-          <div class="spec-block">
-            <div class="block-title-row">
-              <span class="block-num tech-mono">02 //</span>
-              <span class="block-header tech-mono">{{ spec.coreStackHeader }}</span>
-            </div>
-            <div class="tech-stack-pills">
-              @for (tech of spec.coreStack; track $index) {
-                <span class="tech-pill tech-mono">{{ tech }}</span>
-              }
-            </div>
+          <div class="comp-footer">
+            <span class="comp-caption">{{ editorial.caption }}</span>
           </div>
-
-          <!-- Transaction Pipeline Representation -->
-          <div class="spec-block pipeline-block">
-            <div class="block-title-row">
-              <span class="block-num tech-mono">03 //</span>
-              <span class="block-header tech-mono">{{ spec.pipelineHeader }}</span>
-            </div>
-            <div class="pipeline-track">
-              @for (step of spec.pipelineSteps; track step.num; let last = $last) {
-                <div class="pipeline-step">
-                  <div class="step-num-badge tech-mono">{{ step.num }}</div>
-                  <div class="step-details">
-                    <span class="step-label">{{ step.label }}</span>
-                    <span class="step-desc">{{ step.desc }}</span>
-                  </div>
-                </div>
-                @if (!last) {
-                  <div class="pipeline-connector" aria-hidden="true">→</div>
-                }
-              }
-            </div>
-          </div>
-        </div>
-
-        <!-- Spec Card Bottom Bar -->
-        <div class="spec-card-footer">
-          <span class="tech-mono footer-rule-text">IDEMPOTENCY / TRANSACTIONS / RESILIENCE</span>
-          <span class="tech-mono footer-id">SALEH-MOHAMED.DEV</span>
         </div>
       </div>
     </div>

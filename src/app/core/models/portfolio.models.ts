@@ -20,29 +20,17 @@ export interface HeroContent {
   supporting: string;
   primaryCta: string;
   secondaryCta: string;
-  cvCta: string;
   availability: {
     status: string;
     location: string;
-    focus: string;
-    timezone: string;
+    note: string;
   };
-  specCard: {
-    systemTag: string;
-    systemTitle: string;
-    principlesHeader: string;
-    principles: string[];
-    coreStackHeader: string;
-    coreStack: string[];
-    pipelineHeader: string;
-    pipelineSteps: { num: string; label: string; desc: string }[];
-    architectureBadge: string;
+  editorialCard: {
+    title: string;
+    statement: string;
+    focusAreas: string[];
+    caption: string;
   };
-}
-
-export interface ProjectMetric {
-  label: string;
-  value: string;
 }
 
 export interface ProjectArchitectureHighlight {
@@ -78,19 +66,16 @@ export interface Project {
 export interface EngineeringApproachPillar {
   number: string;
   title: string;
-  focus: string;
   summary: string;
   principles: string[];
-  techSnippet: string;
+  technologies: string[];
 }
 
 export interface ServiceItem {
   index: string;
   title: string;
-  scope: string;
-  valueProposition: string;
+  description: string;
   deliverables: string[];
-  badge: string;
 }
 
 export interface AboutContent {
@@ -100,13 +85,6 @@ export interface AboutContent {
   bodyParagraphs: string[];
   coreValues: { title: string; description: string }[];
   toolkit: { category: string; items: string[] }[];
-}
-
-export interface ContactFormState {
-  name: string;
-  email: string;
-  inquiryType: string;
-  message: string;
 }
 
 export interface ContactContent {
@@ -141,7 +119,6 @@ export interface FooterContent {
   tagline: string;
   copyright: string;
   statusText: string;
-  designedWith: string;
   backToTop: string;
 }
 
@@ -159,10 +136,6 @@ export interface PortfolioData {
     description: string;
     viewCaseStudy: string;
     closeCaseStudy: string;
-    featuredTag: string;
-    sourceCodeTag: string;
-    liveDemoTag: string;
-    configuredNotice: string;
   };
   projects: Project[];
   expertiseHeader: {
@@ -175,7 +148,6 @@ export interface PortfolioData {
     eyebrow: string;
     title: string;
     description: string;
-    targetAudienceNote: string;
   };
   services: ServiceItem[];
   about: AboutContent;
