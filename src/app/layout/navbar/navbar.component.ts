@@ -1,4 +1,5 @@
 import { Component, HostListener, inject, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ThemeService } from '../../core/services/theme.service';
 import { LanguageService } from '../../core/services/language.service';
 import { PORTFOLIO_CONFIG } from '../../core/data/portfolio.config';
@@ -6,6 +7,7 @@ import { PORTFOLIO_CONFIG } from '../../core/data/portfolio.config';
 @Component({
   selector: 'app-navbar',
   standalone: true,
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
 })
@@ -32,21 +34,10 @@ export class NavbarComponent {
     this.mobileMenuOpen.set(false);
   }
 
-  onNavClick(href: string): void {
+  onNavClick(): void {
     this.closeMobileMenu();
     if (typeof window !== 'undefined') {
-      if (!href || href === '#') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      try {
-        const target = document.querySelector(href);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
-      } catch {
-        // Fallback safely if selector is unusual
-      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 }

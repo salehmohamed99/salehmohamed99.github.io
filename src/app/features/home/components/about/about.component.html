@@ -2,57 +2,44 @@
 @let about = data.about;
 @let isRtl = langService.isRtl();
 
-<section class="editorial-section about-section" id="about" aria-label="About">
-  <div class="container">
-    <!-- Section Header -->
-    <div class="section-header">
-      <span class="section-eyebrow">{{ about.eyebrow }}</span>
-      <h2 class="section-title">{{ about.title }}</h2>
+<section class="section-row" id="about" aria-label="About">
+  <h2 class="section-label">{{ isRtl ? 'عن المهندس' : 'About' }}</h2>
+
+  <div class="section-body">
+    <div class="narrative-paragraphs">
+      <p class="lead-text">{{ about.leadParagraph }}</p>
+      @for (p of about.bodyParagraphs; track $index) {
+        <p class="body-text">{{ p }}</p>
+      }
     </div>
 
-    <!-- Editorial 2-Column Composition -->
-    <div class="about-composition">
-      <!-- Left Narrative Column -->
-      <div class="about-text-column">
-        <p class="about-lead">{{ about.leadParagraph }}</p>
-
-        <div class="about-narrative-flow">
-          @for (p of about.bodyParagraphs; track $index) {
-            <p class="narrative-paragraph">{{ p }}</p>
-          }
+    <!-- Core Philosophy -->
+    <div class="values-flow">
+      @for (val of about.coreValues; track val.title) {
+        <div class="value-item">
+          <strong class="value-name">{{ val.title }}</strong>
+          <p class="value-desc">{{ val.description }}</p>
         </div>
+      }
+    </div>
 
-        <!-- Authentic Core Values -->
-        <div class="values-flow">
-          @for (val of about.coreValues; track val.title) {
-            <div class="value-unit">
-              <span class="value-heading">{{ val.title }}</span>
-              <p class="value-text">{{ val.description }}</p>
-            </div>
-          }
-        </div>
+    <!-- Tech Stack Grid (Ahmed Ashraf Style Tech Grid) -->
+    <div class="tech-stack-subsection" id="tech-stack">
+      <div class="subsection-intro">
+        <h3 class="subsection-title">{{ isRtl ? 'المنظومة والتقنيات' : 'Tech Stack' }}</h3>
+        <p class="subsection-desc">
+          {{ isRtl ? 'مجموعة التقنيات والأدوات الأساسية التي أعمل بها يومياً في بناء الأنظمة الخلفية:' : 'Core technologies and tools I work with daily to engineer reliable backend systems:' }}
+        </p>
       </div>
 
-      <!-- Right Column: Clean Technical Foundation -->
-      <div class="about-foundation-column">
-        <div class="foundation-card">
-          <div class="foundation-header">
-            <span class="foundation-label">{{ isRtl ? 'المنظومة التقنية' : 'Technical Foundation' }}</span>
-          </div>
-
-          <div class="foundation-groups">
-            @for (cat of about.toolkit; track cat.category) {
-              <div class="foundation-group">
-                <span class="group-title">{{ cat.category }}</span>
-                <div class="group-tags">
-                  @for (item of cat.items; track $index) {
-                    <span class="editorial-tag">{{ item }}</span>
-                  }
-                </div>
-              </div>
-            }
-          </div>
-        </div>
+      <div class="tech-icons-grid">
+        @for (cat of about.toolkit; track cat.category) {
+          @for (item of cat.items; track $index) {
+            <div class="tech-card" [title]="item">
+              <span class="tech-name">{{ item }}</span>
+            </div>
+          }
+        }
       </div>
     </div>
   </div>

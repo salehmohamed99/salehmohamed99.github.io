@@ -5,7 +5,9 @@ export interface SocialLinks {
   github: string;
   linkedin: string;
   email: string;
+  phone?: string;
   cvUrl?: string;
+  certificatesUrl?: string;
 }
 
 export interface NavItem {
@@ -63,6 +65,31 @@ export interface Project {
   caseStudy: CaseStudyDetails;
 }
 
+export interface WorkExperienceItem {
+  role: string;
+  company: string;
+  location: string;
+  period: string;
+  remote: boolean;
+  bullets: string[];
+  technologies: string[];
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  period: string;
+  location?: string;
+  graduationProject?: string;
+}
+
+export interface CertificateItem {
+  title: string;
+  issuer: string;
+  url?: string;
+  period?: string;
+}
+
 export interface EngineeringApproachPillar {
   number: string;
   title: string;
@@ -94,9 +121,11 @@ export interface ContactContent {
   directChannelsTitle: string;
   directChannelsHint: string;
   emailLabel: string;
+  phoneLabel: string;
   linkedinLabel: string;
   githubLabel: string;
   cvLabel: string;
+  certificatesLabel: string;
   form: {
     title: string;
     nameLabel: string;
@@ -126,6 +155,7 @@ export interface PortfolioData {
   lang: Language;
   dir: 'ltr' | 'rtl';
   name: string;
+  fullName: string;
   monogram: string;
   role: string;
   nav: NavItem[];
@@ -138,6 +168,22 @@ export interface PortfolioData {
     closeCaseStudy: string;
   };
   projects: Project[];
+  experienceHeader: {
+    eyebrow: string;
+    title: string;
+    description: string;
+  };
+  experience: WorkExperienceItem[];
+  educationHeader: {
+    eyebrow: string;
+    title: string;
+  };
+  education: EducationItem[];
+  certificatesHeader: {
+    eyebrow: string;
+    title: string;
+  };
+  certificates: CertificateItem[];
   expertiseHeader: {
     eyebrow: string;
     title: string;

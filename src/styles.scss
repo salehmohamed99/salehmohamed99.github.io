@@ -1,78 +1,77 @@
 /* ==========================================================================
-   SALEH MOHAMED — EDITORIAL DEVELOPER PORTFOLIO
-   Design System: Refined Editorial, Modern Architecture, Confident Typography
+   SALEH MOHAMED — MINIMALIST DEVELOPER PORTFOLIO
+   Design Direction: Ahmed Ashraf Saad Style (Clean, Intimate, Content-First)
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   1. DESIGN TOKENS
-   -------------------------------------------------------------------------- */
 :root {
+  color-scheme: light;
+
   /* Typography */
-  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-  --font-arabic: 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', var(--font-sans);
+  --font-arabic: 'IBM Plex Sans Arabic', 'Cairo', var(--font-sans);
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Layout */
-  --container-max: 1240px;
-  --header-height: 76px;
-  --section-padding: clamp(4.5rem, 8vw, 7.5rem);
+  --content-max-width: 720px;
 
-  /* Light Theme (Warm Architectural Paper) */
-  --bg-primary: #faf8f5;
+  /* Light Theme (Clean Crisp Minimalist) */
+  --bg-primary: #ffffff;
+  --bg-page: #ffffff;
   --bg-surface: #ffffff;
-  --bg-surface-elevated: #f3efe8;
-  --bg-subtle: #ece7de;
+  --bg-surface-elevated: #f4f4f5;
+  --bg-secondary: #f4f4f5;
+  --bg-tertiary: #e4e4e7;
+  --bg-elevated: #ffffff;
 
-  --border-subtle: #e8e3d8;
-  --border-medium: #d6cfc2;
-  --border-strong: #9e9584;
+  --text-primary: #18181b;
+  --text-secondary: #71717a;
+  --text-muted: #71717a;
+  --text-tertiary: #a1a1aa;
 
-  --text-primary: #121316;
-  --text-secondary: #4a4e58;
-  --text-muted: #797e8b;
+  --border-subtle: #e4e4e7;
+  --border-medium: #d4d4d8;
 
-  --accent-lime: #4f8205;
-  --accent-lime-bright: #62a307;
-  --accent-lime-bg: #f2f8e6;
-  --accent-lime-border: #c6e691;
-  --accent-lime-contrast: #ffffff;
+  --accent-lime: #16a34a; /* vibrant clean green accent */
+  --accent-lime-subtle: rgba(22, 163, 74, 0.1);
+  --accent-lime-bg: rgba(22, 163, 74, 0.08);
+  --accent-lime-border: rgba(22, 163, 74, 0.25);
 
-  --shadow-subtle: 0 1px 3px rgba(18, 19, 22, 0.04);
-  --shadow-card: 0 4px 20px -4px rgba(18, 19, 22, 0.06);
-  --shadow-drawer: -8px 0 32px rgba(18, 19, 22, 0.12);
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 10px 25px -5px rgba(0, 0, 0, 0.04);
+  --shadow-drawer: -10px 0 40px rgba(0, 0, 0, 0.12);
 }
 
-/* Dark Theme (Deep Refined Charcoal) */
+/* Dark Theme (Obsidian / Deep Charcoal) */
 [data-theme='dark'],
 .dark {
-  --bg-primary: #101114;
-  --bg-surface: #17181d;
-  --bg-surface-elevated: #1f2128;
-  --bg-subtle: #262933;
+  color-scheme: dark;
 
-  --border-subtle: #252832;
-  --border-medium: #363b49;
-  --border-strong: #525a6e;
+  --bg-primary: #0c0d0e;
+  --bg-page: #0c0d0e;
+  --bg-surface: #141618;
+  --bg-surface-elevated: #1a1d21;
+  --bg-secondary: #16181a;
+  --bg-tertiary: #222529;
+  --bg-elevated: #16181a;
 
-  --text-primary: #f5f4ef;
-  --text-secondary: #9ea3b1;
-  --text-muted: #6b7180;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #a1a1aa;
+  --text-tertiary: #71717a;
 
-  --accent-lime: #b6f829;
-  --accent-lime-bright: #c7ff47;
-  --accent-lime-bg: rgba(182, 248, 41, 0.08);
-  --accent-lime-border: rgba(182, 248, 41, 0.25);
-  --accent-lime-contrast: #0f1013;
+  --border-subtle: #27272a;
+  --border-medium: #3f3f46;
 
-  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-card: 0 4px 20px -4px rgba(0, 0, 0, 0.5);
-  --shadow-drawer: -8px 0 36px rgba(0, 0, 0, 0.7);
+  --accent-lime: #4ade80; /* light vibrant green for dark mode */
+  --accent-lime-subtle: rgba(74, 222, 128, 0.12);
+  --accent-lime-bg: rgba(74, 222, 128, 0.1);
+  --accent-lime-border: rgba(74, 222, 128, 0.25);
+
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+  --shadow-drawer: -10px 0 40px rgba(0, 0, 0, 0.65);
 }
 
-/* --------------------------------------------------------------------------
-   2. RESET & BASE TYPOGRAPHY
-   -------------------------------------------------------------------------- */
+/* Base Reset */
 *,
 *::before,
 *::after {
@@ -90,34 +89,25 @@ html {
 
 body.editorial-body {
   min-height: 100vh;
-  background-color: var(--bg-primary);
+  background-color: var(--bg-page);
   color: var(--text-primary);
-  font-family: var(--font-body);
+  font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.65;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
   overflow-x: hidden;
 }
 
-/* Arabic typography overrides */
+/* Arabic Typography */
 [dir='rtl'] body,
 [dir='rtl'] {
-  font-family: var(--font-arabic), var(--font-body);
-}
-
-[dir='rtl'] .editorial-title,
-[dir='rtl'] h1,
-[dir='rtl'] h2,
-[dir='rtl'] h3,
-[dir='rtl'] h4 {
-  font-family: var(--font-arabic), var(--font-display);
-  letter-spacing: normal;
+  font-family: var(--font-arabic), var(--font-sans);
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  transition: color 0.2s ease, opacity 0.2s ease;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 button {
@@ -133,149 +123,160 @@ textarea,
 select {
   font-family: inherit;
   font-size: inherit;
-  color: inherit;
-}
-
-/* --------------------------------------------------------------------------
-   3. EDITORIAL STRUCTURE & UTILITIES
-   -------------------------------------------------------------------------- */
-.container {
-  width: 100%;
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 2.75rem);
-}
-
-.editorial-section {
-  padding-block: var(--section-padding);
-  position: relative;
-}
-
-.section-divider {
-  width: 100%;
-  height: 1px;
-  background-color: var(--border-subtle);
-}
-
-/* Section Header Typography */
-.section-header {
-  margin-block-end: clamp(2.5rem, 5vw, 4rem);
-
-  .section-eyebrow {
-    display: inline-block;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent-lime);
-    margin-block-end: 0.75rem;
-  }
-
-  .section-title {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-    color: var(--text-primary);
-    margin-block-end: 0.875rem;
-  }
-
-  .section-desc {
-    font-size: clamp(1rem, 1.6vw, 1.15rem);
-    color: var(--text-secondary);
-    max-width: 62ch;
-    line-height: 1.6;
-  }
-}
-
-/* Editorial Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.8rem 1.6rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  border-radius: 4px;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  white-space: nowrap;
-
-  &:focus-visible {
-    outline: 2px solid var(--accent-lime);
-    outline-offset: 3px;
-  }
-}
-
-.btn-primary {
-  background-color: var(--text-primary);
-  color: var(--bg-primary);
-  border: 1px solid var(--text-primary);
-
-  &:hover {
-    background-color: var(--accent-lime);
-    border-color: var(--accent-lime);
-    color: var(--accent-lime-contrast);
-  }
-}
-
-.btn-secondary {
-  background-color: transparent;
   color: var(--text-primary);
-  border: 1px solid var(--border-medium);
-
-  &:hover {
-    border-color: var(--text-primary);
-    background-color: var(--bg-surface-elevated);
-  }
+  background-color: var(--bg-primary);
 }
 
-.btn-ghost {
-  background-color: transparent;
-  color: var(--text-secondary);
-  border: 1px solid transparent;
-
-  &:hover {
-    color: var(--text-primary);
-  }
+option {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
 }
 
-/* Tags */
-.editorial-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.3rem 0.75rem;
-  font-size: 0.775rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: 3px;
-  transition: border-color 0.2s ease, color 0.2s ease;
-
-  &:hover {
-    border-color: var(--border-medium);
-    color: var(--text-primary);
-  }
+/* Clean dark mode autofill styling */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-primary);
+  -webkit-box-shadow: 0 0 0px 1000px var(--bg-primary) inset;
+  box-shadow: 0 0 0px 1000px var(--bg-primary) inset;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
-.status-indicator {
+/* Centered Container (720px max width like Ahmed Ashraf's layout) */
+.page-container {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+/* Pulsing Status Badge */
+.status-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.8rem;
-  color: var(--text-secondary);
+  padding: 0.35rem 0.85rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9999px;
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  width: fit-content;
 
-  .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: var(--accent-lime);
+  .pulse-container {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    .pulse-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background-color: var(--accent-lime);
+      opacity: 0.75;
+      animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .pulse-core {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-lime);
+    }
   }
 }
 
-/* Reduced Motion */
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Social Pill Link */
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  background-color: var(--bg-secondary);
+  border-radius: 9999px;
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all 0.15s ease;
+
+  .ext-arrow {
+    width: 13px;
+    height: 13px;
+    color: var(--text-tertiary);
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+
+  &:hover {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+
+    .ext-arrow {
+      color: var(--text-primary);
+      transform: translate(1px, -1px);
+    }
+  }
+}
+
+[dir='rtl'] .pill-link:hover .ext-arrow {
+  transform: translate(-1px, -1px);
+}
+
+/* Standard Section Layout (Signature Ahmed Ashraf 2-Column Row Pattern) */
+.section-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    gap: 2.25rem;
+  }
+
+  .section-label {
+    width: 100%;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+
+    @media (min-width: 768px) {
+      width: 120px;
+    }
+  }
+
+  .section-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+}
+
+/* Accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

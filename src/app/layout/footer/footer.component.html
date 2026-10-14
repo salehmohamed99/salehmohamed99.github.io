@@ -1,52 +1,54 @@
 @let data = langService.data();
+@let isRtl = langService.isRtl();
 
-<footer class="editorial-footer">
-  <div class="section-divider"></div>
+<footer class="site-footer">
+  <div class="page-container footer-container">
+    <div class="footer-divider" aria-hidden="true"></div>
 
-  <div class="container footer-content">
-    <!-- Top row: Brand & Philosophy -->
-    <div class="footer-top">
-      <div class="footer-brand">
-        <span class="monogram-mark small">
-          <span class="mark-letters">{{ data.monogram }}</span>
-          <span class="mark-dot" aria-hidden="true"></span>
-        </span>
-        <div class="brand-text-block">
+    <div class="footer-content">
+      <div class="footer-info">
+        <div class="brand-row">
           <span class="brand-name">{{ data.name }}</span>
+          <span class="brand-separator" aria-hidden="true">·</span>
           <span class="brand-role">{{ data.role }}</span>
+        </div>
+        <p class="tagline">{{ data.footer.tagline }}</p>
+
+        <div class="footer-page-nav">
+          <a routerLink="/" class="page-nav-link" (click)="scrollToTop()">{{ isRtl ? 'الرئيسية' : 'Home' }}</a>
+          <span class="sep">·</span>
+          <a routerLink="/about" class="page-nav-link" (click)="scrollToTop()">{{ isRtl ? 'عن المهندس' : 'About' }}</a>
+          <span class="sep">·</span>
+          <a routerLink="/projects" class="page-nav-link" (click)="scrollToTop()">{{ isRtl ? 'المشاريع' : 'Projects' }}</a>
+          <span class="sep">·</span>
+          <a routerLink="/services" class="page-nav-link" (click)="scrollToTop()">{{ isRtl ? 'الخدمات' : 'Services' }}</a>
+          <span class="sep">·</span>
+          <a routerLink="/contact" class="page-nav-link" (click)="scrollToTop()">{{ isRtl ? 'التواصل' : 'Contact' }}</a>
         </div>
       </div>
 
-      <p class="footer-tagline">{{ data.footer.tagline }}</p>
+      <div class="footer-actions">
+        <div class="footer-links">
+          <a [href]="config.social.github" target="_blank" rel="noopener noreferrer" class="footer-link">
+            GitHub ↗
+          </a>
+          <a [href]="config.social.linkedin" target="_blank" rel="noopener noreferrer" class="footer-link">
+            LinkedIn ↗
+          </a>
+          <a [href]="'mailto:' + config.social.email" class="footer-link">
+            Email ↗
+          </a>
+        </div>
 
-      <button type="button" class="btn btn-secondary back-to-top-btn" (click)="scrollToTop()" aria-label="Scroll to top">
-        <span>{{ data.footer.backToTop }}</span>
-      </button>
-    </div>
-
-    <!-- Middle row: Social Links & Availability -->
-    <div class="footer-middle">
-      <div class="footer-availability">
-        <span class="status-indicator">
-          <span class="dot" aria-hidden="true"></span>
-          <span>{{ data.footer.statusText }}</span>
-        </span>
-      </div>
-
-      <div class="footer-socials">
-        <a [href]="config.social.github" target="_blank" rel="noopener noreferrer" class="social-text-link">
-          GitHub ↗
-        </a>
-        <a [href]="config.social.linkedin" target="_blank" rel="noopener noreferrer" class="social-text-link">
-          LinkedIn ↗
-        </a>
-        <a [href]="'mailto:' + config.social.email" class="social-text-link">
-          {{ config.social.email }}
-        </a>
+        <button type="button" class="back-to-top-btn" (click)="scrollToTop()" aria-label="Scroll to top">
+          <span>{{ data.footer.backToTop }}</span>
+          <svg viewBox="0 0 20 20" fill="currentColor" class="arrow-up" aria-hidden="true">
+            <path fill-rule="evenodd" d="M10 17a.75.75 0 01-.75-.75V5.612L5.29 9.77a.75.75 0 01-1.08-1.04l5.25-5.5a.75.75 0 011.08 0l5.25 5.5a.75.75 0 11-1.08 1.04l-3.96-4.158V16.25A.75.75 0 0110 17z" clip-rule="evenodd" />
+          </svg>
+        </button>
       </div>
     </div>
 
-    <!-- Bottom row: Copyright -->
     <div class="footer-bottom">
       <p class="copyright-line">{{ data.footer.copyright }}</p>
     </div>

@@ -1,351 +1,108 @@
-.editorial-nav {
+.site-header {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 50;
   width: 100%;
-  height: var(--header-height);
-  background-color: var(--bg-primary);
+  padding-block: 0.75rem;
+  background-color: rgba(var(--bg-page), 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-subtle);
-  transition: background-color 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
-
-  &.is-scrolled {
-    background-color: rgba(var(--bg-primary), 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom-color: var(--border-subtle);
-  }
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.nav-container {
-  max-width: var(--container-max);
-  height: 100%;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 2.75rem);
+.header-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
-}
-
-/* Brand / Monogram */
-.nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-
-  &:hover .monogram-mark {
-    border-color: var(--text-primary);
-  }
-}
-
-.monogram-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--border-medium);
-  border-radius: 4px;
-  background-color: var(--bg-surface);
-  transition: border-color 0.2s ease;
-
-  &.small {
-    width: 32px;
-    height: 32px;
-  }
-
-  .mark-letters {
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--text-primary);
-  }
-
-  .mark-dot {
-    position: absolute;
-    top: -2px;
-    inset-inline-end: -2px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: var(--accent-lime);
-  }
-}
-
-.brand-name {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-
-/* Desktop Navigation */
-.desktop-nav {
-  display: none;
-
-  @media (min-width: 860px) {
-    display: block;
-  }
-}
-
-.nav-list {
-  display: flex;
-  align-items: center;
-  gap: 2.25rem;
-  list-style: none;
-}
-
-.nav-link {
-  font-size: 0.925rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  padding: 0.5rem 0;
-  position: relative;
-  transition: color 0.2s ease;
-
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    inset-inline-start: 0;
-    width: 0;
-    height: 1.5px;
-    background-color: var(--accent-lime);
-    transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  &:hover {
-    color: var(--text-primary);
-
-    &::after {
-      width: 100%;
-    }
-  }
-}
-
-/* Controls */
-.nav-controls {
-  display: flex;
-  align-items: center;
   gap: 0.75rem;
 }
 
-.control-text-btn {
+.nav-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  padding: 0.4rem 0.65rem;
-  border-radius: 4px;
-  transition: all 0.2s ease;
+  color: var(--text-primary);
+  transition: opacity 0.15s ease;
 
-  .active-lang {
+  &:hover {
+    opacity: 0.75;
+  }
+
+  .logo-svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.nav-links-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.nav-pill {
+  position: relative;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+  }
+
+  &.active {
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+    font-weight: 600;
+  }
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding-inline: 0.5rem;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+
+  &:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+  }
+}
+
+.lang-toggle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  gap: 0.2rem;
+
+  .active {
     color: var(--accent-lime);
     font-weight: 700;
   }
 
-  .lang-sep {
-    color: var(--border-medium);
-  }
-
-  &:hover {
-    color: var(--text-primary);
-    background-color: var(--bg-surface-elevated);
+  .sep {
+    color: var(--text-tertiary);
   }
 }
 
-.control-icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 4px;
-  color: var(--text-secondary);
-  transition: all 0.2s ease;
-
-  &:hover {
-    color: var(--text-primary);
-    background-color: var(--bg-surface-elevated);
-  }
-}
-
-/* Mobile Toggle */
-.mobile-toggle-btn {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 36px;
-  height: 36px;
-  padding: 8px;
-  border-radius: 4px;
-  color: var(--text-primary);
-
-  @media (min-width: 860px) {
-    display: none;
-  }
-
-  .burger-bar {
-    display: block;
-    width: 100%;
-    height: 1.5px;
-    background-color: currentColor;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-
-    &.open:nth-child(1) {
-      transform: translateY(3.25px) rotate(45deg);
-    }
-    &.open:nth-child(2) {
-      transform: translateY(-3.25px) rotate(-45deg);
-    }
-  }
-}
-
-/* Mobile Drawer */
-.mobile-drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  z-index: 150;
-  animation: fadeIn 0.2s ease;
-}
-
-.mobile-drawer {
-  position: fixed;
-  top: 0;
-  inset-inline-end: 0;
-  bottom: 0;
-  width: min(85vw, 340px);
-  background-color: var(--bg-surface);
-  border-inline-start: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-drawer);
-  z-index: 160;
-  display: flex;
-  flex-direction: column;
-  padding: 1.5rem;
-  animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.mobile-drawer-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border-subtle);
-
-  .mobile-brand {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-
-    .mobile-name {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-  }
-
-  .close-btn {
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-secondary);
-
-    &:hover {
-      color: var(--text-primary);
-    }
-  }
-}
-
-.mobile-nav {
-  flex: 1;
-  padding-block: 1.5rem;
-}
-
-.mobile-nav-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.mobile-nav-link {
-  display: block;
-  padding: 0.875rem 0.5rem;
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  border-bottom: 1px solid var(--border-subtle);
-
-  &:hover {
-    color: var(--accent-lime);
-  }
-}
-
-.mobile-drawer-footer {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-subtle);
-
-  .drawer-controls {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-
-    .drawer-control-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.65rem 0.875rem;
-      background-color: var(--bg-surface-elevated);
-      border-radius: 4px;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-
-      .lang-highlight,
-      .theme-highlight {
-        color: var(--accent-lime);
-      }
-    }
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slideIn {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInRtl {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-[dir='rtl'] .mobile-drawer {
-  animation-name: slideInRtl;
+.theme-toggle {
+  width: 32px;
+  padding: 0;
 }

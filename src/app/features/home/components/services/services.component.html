@@ -3,28 +3,26 @@
 @let services = data.services;
 @let isRtl = langService.isRtl();
 
-<section class="editorial-section services-section" id="services" aria-label="Services">
-  <div class="container">
-    <!-- Section Header -->
-    <div class="section-header">
-      <span class="section-eyebrow">{{ header.eyebrow }}</span>
-      <h2 class="section-title">{{ header.title }}</h2>
-      <p class="section-desc">{{ header.description }}</p>
-    </div>
+<section class="section-row" id="services" aria-label="Services">
+  <h2 class="section-label">{{ isRtl ? 'الخدمات' : 'Services' }}</h2>
 
-    <!-- Services Editorial Grid -->
-    <div class="services-editorial-grid">
+  <div class="section-body">
+    <p class="intro-caption">
+      {{ header.description }}
+    </p>
+
+    <div class="services-list">
       @for (service of services; track service.index) {
-        <article class="service-editorial-card" [attr.aria-label]="service.title">
-          <div class="service-top-row">
-            <span class="service-num">{{ service.index }}</span>
+        <article class="service-card" [attr.aria-label]="service.title">
+          <div class="service-header">
+            <span class="service-index">{{ service.index }}</span>
             <h3 class="service-title">{{ service.title }}</h3>
           </div>
 
           <p class="service-desc">{{ service.description }}</p>
 
           <div class="service-deliverables">
-            <span class="deliverables-title">{{ isRtl ? 'المخرجات الرئيسية' : 'Key Deliverables' }}</span>
+            <span class="deliverables-label">{{ isRtl ? 'المخرجات الرئيسية' : 'Deliverables' }}</span>
             <ul class="deliverables-list">
               @for (item of service.deliverables; track $index) {
                 <li class="deliverable-item">
@@ -35,10 +33,12 @@
             </ul>
           </div>
 
-          <div class="service-cta">
-            <button type="button" class="service-link-btn" (click)="scrollToContact()">
-              <span>{{ isRtl ? 'طلب الخدمة أو الاستفسار' : 'Inquire About This Service' }}</span>
-              <span class="link-arrow" aria-hidden="true">→</span>
+          <div class="service-footer">
+            <button type="button" class="service-inquire-btn" (click)="scrollToContact()">
+              <span>{{ isRtl ? 'طلب الخدمة أو الاستفسار' : 'Inquire About Service' }}</span>
+              <svg viewBox="0 0 20 20" fill="currentColor" class="arrow-svg" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/>
+              </svg>
             </button>
           </div>
         </article>

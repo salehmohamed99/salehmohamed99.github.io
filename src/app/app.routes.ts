@@ -7,6 +7,26 @@ export const routes: Routes = [
       import('./features/home/home.component').then((m) => m.HomeComponent),
   },
   {
+    path: 'about',
+    loadComponent: () =>
+      import('./features/about/about-page.component').then((m) => m.AboutPageComponent),
+  },
+  {
+    path: 'projects',
+    loadComponent: () =>
+      import('./features/projects/projects-page.component').then((m) => m.ProjectsPageComponent),
+  },
+  {
+    path: 'services',
+    loadComponent: () =>
+      import('./features/services/services-page.component').then((m) => m.ServicesPageComponent),
+  },
+  {
+    path: 'contact',
+    loadComponent: () =>
+      import('./features/contact/contact-page.component').then((m) => m.ContactPageComponent),
+  },
+  {
     path: '**',
     redirectTo: '',
   },

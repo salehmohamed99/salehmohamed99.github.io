@@ -1,36 +1,121 @@
+@let data = langService.data();
+@let isRtl = langService.isRtl();
+@let featuredProjects = data.projects.slice(0, 2);
+@let experiences = data.experience.slice(0, 3);
+
 <main class="home-main">
-  <!-- Hero Section (Split Layout) -->
-  <app-hero></app-hero>
+  <div class="page-container content-flow">
+    <!-- Hero Section with Tilted Cards -->
+    <app-hero></app-hero>
 
-  <!-- Editorial Section Divider -->
-  <div class="section-divider"></div>
+    <div class="section-separator" aria-hidden="true"></div>
 
-  <!-- Selected Work (Asymmetric Grid) -->
-  <app-selected-work (viewCaseStudy)="openCaseStudy($event)"></app-selected-work>
+    <!-- Featured Projects Preview -->
+    <section class="section-row" id="featured-work" aria-label="Featured Projects">
+      <h2 class="section-label">{{ isRtl ? 'أبرز المشاريع' : 'Featured' }}</h2>
 
-  <!-- Editorial Section Divider -->
-  <div class="section-divider"></div>
+      <div class="section-body">
+        <p class="intro-caption">
+          {{ isRtl ? 'نماذج مختارة من الأنظمة الخلفية وتطبيقات الدوت نت والتكاملات التي قمت بهندستها:' : 'A glimpse of production-grade backend architectures, full-stack .NET apps, and automated workflows:' }}
+        </p>
 
-  <!-- Engineering Approach / Expertise -->
-  <app-engineering-approach></app-engineering-approach>
+        <div class="projects-stack">
+          @for (project of featuredProjects; track project.id) {
+            <article class="project-entry">
+              <div class="entry-header">
+                <div class="title-wrap">
+                  <h3 class="entry-title">{{ project.title }}</h3>
+                  <span class="entry-category">{{ project.category }}</span>
+                </div>
+                <button type="button" class="view-btn" (click)="openCaseStudy(project)">
+                  <span>{{ isRtl ? 'دراسة الحالة' : 'Case Study' }}</span>
+                  <svg viewBox="0 0 20 20" fill="currentColor" class="arrow-svg" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+              </div>
 
-  <!-- Editorial Section Divider -->
-  <div class="section-divider"></div>
+              <p class="entry-tagline">{{ project.tagline }}</p>
 
-  <!-- Services -->
-  <app-services></app-services>
+              <div class="entry-tags">
+                @for (tag of project.tags; track $index) {
+                  <span class="pill-tag">{{ tag }}</span>
+                }
+              </div>
+            </article>
+          }
+        </div>
 
-  <!-- Editorial Section Divider -->
-  <div class="section-divider"></div>
+        <div class="section-link-row">
+          <a routerLink="/projects" class="section-more-link">
+            <span>{{ isRtl ? 'استعراض جميع المشاريع ودراسات الحالة (4 مشاريع)' : 'View all 4 projects & deep architecture case studies' }}</span>
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-  <!-- About -->
-  <app-about></app-about>
+    <div class="section-separator" aria-hidden="true"></div>
 
-  <!-- Editorial Section Divider -->
-  <div class="section-divider"></div>
+    <!-- Career Snapshot Preview -->
+    <section class="section-row" id="career-snapshot" aria-label="Career Snapshot">
+      <h2 class="section-label">{{ isRtl ? 'المسيرة' : 'Experience' }}</h2>
 
-  <!-- Contact -->
-  <app-contact></app-contact>
+      <div class="section-body">
+        <p class="intro-caption">
+          {{ isRtl ? 'مسيرة مهنية متراكمة تجمع التدريب الهندسي بمعهد ITI وأكثر من 3 سنوات في أتمتة الأنظمة:' : 'Hands-on journey combining intensive ITI .NET software engineering and 3+ years delivering automated client systems:' }}
+        </p>
+
+        <div class="mini-experience-list">
+          @for (exp of experiences; track exp.role + exp.company) {
+            <div class="mini-exp-item">
+              <div class="exp-title-row">
+                <span class="role">{{ exp.role }}</span>
+                <span class="at">@</span>
+                <span class="company">{{ exp.company }}</span>
+              </div>
+              <span class="period">{{ exp.period }}</span>
+            </div>
+          }
+        </div>
+
+        <div class="section-link-row">
+          <a routerLink="/about" class="section-more-link">
+            <span>{{ isRtl ? 'قراءة السيرة الذاتية الكاملة والشهادات والمهارات' : 'Read full background, ITI certificates & tech stack' }}</span>
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-separator" aria-hidden="true"></div>
+
+    <!-- Quick Collaboration Banner -->
+    <section class="section-row" id="collaboration" aria-label="Collaboration">
+      <h2 class="section-label">{{ isRtl ? 'التعاون' : 'Connect' }}</h2>
+
+      <div class="section-body">
+        <div class="collab-box">
+          <h3 class="collab-title">
+            {{ isRtl ? 'متاح للانضمام للفرق الهندسية والمشاريع المحددة' : 'Available for Backend Roles & Selected Contracts' }}
+          </h3>
+          <p class="collab-text">
+            {{ isRtl ? 'سواء كنت مديراً هندسياً يبحث عن مطور دوت نت متفانٍ أو صاحب عمل يحتاج تكاملات برمجية دقيقة، يسعدني التواصل معك.' : 'Whether hiring a dedicated Backend .NET Developer for your engineering team or seeking custom API integrations, I would love to connect.' }}
+          </p>
+
+          <div class="collab-actions">
+            <a routerLink="/contact" class="btn-primary-action">
+              <span>{{ isRtl ? 'تواصل معي مباشرة' : 'Get in Touch' }}</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a routerLink="/services" class="btn-secondary-action">
+              <span>{{ isRtl ? 'استعراض الخدمات' : 'View Services' }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <!-- Interactive Case Study Drawer Modal -->
   @if (activeCaseStudy(); as activeProj) {

@@ -4,338 +4,445 @@ export const PORTFOLIO_DATA_EN: PortfolioData = {
   lang: 'en',
   dir: 'ltr',
   name: 'Saleh Mohamed',
+  fullName: 'Saleh Mohamed Abdelgaber',
   monogram: 'SM',
-  role: 'Software Engineer · Backend & Integrations',
+  role: 'Software Engineer | Backend .NET Developer',
   nav: [
-    { id: 'work', label: 'Work', href: '#work' },
-    { id: 'expertise', label: 'Expertise', href: '#expertise' },
-    { id: 'services', label: 'Services', href: '#services' },
-    { id: 'about', label: 'About', href: '#about' },
-    { id: 'contact', label: 'Contact', href: '#contact' },
+    { id: 'home', label: 'Home', href: '/' },
+    { id: 'about', label: 'About', href: '/about' },
+    { id: 'projects', label: 'Projects', href: '/projects' },
+    { id: 'services', label: 'Services', href: '/services' },
+    { id: 'contact', label: 'Contact', href: '/contact' },
   ],
   hero: {
-    eyebrow: 'Software Engineer · Backend & Integrations',
-    headline: 'I build reliable backend systems and integrations that solve real business problems.',
+    eyebrow: 'Software Engineer | Backend .NET Developer',
+    headline: 'I engineer dependable backend architectures, secure RESTful APIs, and mission-critical business integrations.',
     supporting:
-      'Focused on .NET and ASP.NET Core backend architectures, transactional data modeling, mission-critical third-party integrations, and business automation.',
-    primaryCta: 'Explore Projects',
-    secondaryCta: 'Contact Me',
+      'Backend-focused Software Engineer with deep hands-on expertise in ASP.NET Core, C#, Entity Framework Core, SQL Server, and Clean Architecture. Over 3 years of practical experience delivering 15+ automated production systems, Odoo ERP modules, and high-throughput integrations across Egypt, Saudi Arabia, Oman, and Iraq.',
+    primaryCta: 'View Projects',
+    secondaryCta: 'Get in Touch',
     availability: {
       status: 'Open for Backend Roles & Selected Contracts',
       location: 'Based in Cairo, Egypt (UTC+2)',
-      note: 'Available for Gulf & International Opportunities',
+      note: 'Available for Gulf & International Remote/Relocation Opportunities',
     },
     editorialCard: {
-      title: 'Engineering Focus',
+      title: 'Engineering Philosophy',
       statement:
-        'Software architecture is not about adding complexity — it is about making systems predictable, resilient to failure, and straightforward to maintain.',
+        'Software architecture is about building systems that are predictable under load, resilient against failure, and straightforward to maintain long after deployment.',
       focusAreas: [
-        'ASP.NET Core & C# Runtimes',
-        'Clean & Modular Architecture',
-        'Relational Schema Design & SQL',
-        'Event-Driven Webhook Integrations',
+        'ASP.NET Core & C# Enterprise APIs',
+        'Clean & Onion Architecture Separation',
+        'Relational Schema Design & SQL Optimization',
+        'Event-Driven Webhook & Messaging Integrations',
       ],
-      caption: 'Saleh Mohamed · Systems & API Engineer',
+      caption: 'Saleh Mohamed · Backend .NET Engineer',
     },
   },
   workHeader: {
-    eyebrow: 'Selected Work',
+    eyebrow: 'Portfolio',
     title: 'Featured Projects',
     description:
-      'A selection of backend systems, custom integrations, and data architectures built for real business utility.',
+      'Production-tested backend systems, full-stack applications, and automated integration pipelines built for real-world enterprise utility.',
     viewCaseStudy: 'Read Case Study',
     closeCaseStudy: 'Close Case Study',
   },
   projects: [
     {
-      id: 'homeai-marketplace',
+      id: 'furnimind-ai',
       index: '01',
-      title: 'HomeAI Furniture Marketplace',
-      tagline: 'Multi-vendor catalog engine with dynamic variant matrices and tiered pricing rules.',
-      category: 'Commerce Architecture',
+      title: 'FurniMind AI Marketplace & Catalog Engine',
+      tagline: 'ITI Graduation Project: ASP.NET Core & Angular platform with 30+ secure REST endpoints and automated WhatsApp ordering.',
+      category: 'Full Stack .NET & AI',
       featured: true,
       problem:
-        'Furniture retail requires multi-dimensional product modeling (materials, dimensions, custom finishes) linked with vendor-specific stock allocations and dynamic pricing tiers.',
+        'Modern furniture commerce requires multi-dimensional product modeling (materials, dimensions, finishes) linked to role-based vendor allocations, AI recommendations, and automated customer order notifications.',
       solutionSummary:
-        'Designed an ASP.NET Core backend using Entity Framework Core and SQL Server to ensure transactional integrity, normalized variant matrices, and sub-50ms catalog query performance.',
-      tags: ['ASP.NET Core', 'C#', 'EF Core', 'SQL Server', 'Angular', 'Clean Architecture'],
+        'Engineered 30+ secure RESTful API endpoints using ASP.NET Core and EF Core with JWT authentication, Clean Architecture, AI recommendation integration, and automated n8n WhatsApp order notifications.',
+      tags: ['ASP.NET Core', 'C#', 'EF Core', 'JWT', 'SQL Server', 'Angular', 'N8N', 'WhatsApp Cloud API'],
       caseStudy: {
         challenge:
-          'In multi-vendor furniture retail, a single product configuration can have dozens of variants across dimensions, fabric choices, and finishes. Standard flat catalogs fail when independent vendors require distinct lead times, tiered delivery rates, and atomic inventory locks during concurrent checkouts.',
+          'The platform demanded a secure multi-role architecture (Admin, Vendor, Customer) capable of handling dynamic product variants, AI recommendation services, and synchronous order triage with external chat channels while strictly guarding against unauthorized API access.',
         solution:
-          'Engineered a normalized database schema separating core product definitions from SKU attribute matrices and vendor pricing tiers. Implemented Clean Architecture with domain handlers in ASP.NET Core to enforce validation pipelines before data persistence.',
+          'Implemented Clean Architecture with domain handlers in ASP.NET Core, secured all 30+ endpoints with JWT claims-based authorization, utilized SQL Server with EF Core query optimizations, and connected n8n automated workflows for WhatsApp order notifications.',
         architectureHighlights: [
           {
-            title: 'Variant Matrix Engine',
+            title: '30+ Secured RESTful Endpoints',
             description:
-              'Dynamic attribute schema permitting arbitrary dimensional specifications without schema migrations or unstructured JSON bottlenecks.',
+              'Built and documented comprehensive REST APIs using Swagger/OpenAPI with strict JWT role-based access control and payload validation.',
           },
           {
-            title: 'Vendor Inventory Partitioning',
+            title: 'Automated Messaging Workflows',
             description:
-              'Isolated vendor stock allocations with custom commission rules and optimistic concurrency tokens on inventory ledger tables.',
+              'Integrated Meta Cloud API via n8n to dispatch instant order confirmations, customer triage, and vendor updates over WhatsApp.',
           },
           {
-            title: 'Query Optimization with EF Core',
+            title: 'EF Core & SQL Server Tuning',
             description:
-              'Utilized split queries, explicit projections (`AsNoTracking`), and composite indexes for fast catalog retrieval under concurrent load.',
+              'Employed split queries, non-tracking reads (`AsNoTracking`), and relational normalization to achieve sub-50ms catalog retrieval.',
           },
         ],
         keyDecisions: [
-          'Employed Clean Architecture to isolate catalog domain rules from persistence mechanics.',
-          'Used composite indexing strategies for multi-attribute filtering.',
-          'Integrated Angular frontend client via strongly-typed OpenAPI contracts.',
+          'Employed Clean Architecture to completely decouple domain logic from API controllers and EF Core data mapping.',
+          'Adopted Git-based code reviews and rigorous integration testing before each milestone submission.',
+          'Integrated Angular frontend client via strongly-typed contract models matching ASP.NET Core DTOs.',
         ],
         techStackDetailed: [
-          { category: 'Backend Engine', items: ['ASP.NET Core Web API', '.NET 8', 'C#'] },
+          { category: 'Backend Engine', items: ['ASP.NET Core Web API', '.NET 8', 'C#', 'JWT Auth'] },
           { category: 'Data & ORM', items: ['SQL Server', 'Entity Framework Core', 'LINQ Projections'] },
-          { category: 'Frontend Client', items: ['Angular', 'TypeScript', 'SCSS'] },
-          { category: 'Patterns', items: ['Clean Architecture', 'Repository & Unit of Work', 'DTO Validation'] },
+          { category: 'Automation & APIs', items: ['n8n', 'WhatsApp Cloud API', 'REST APIs', 'Swagger'] },
+          { category: 'Frontend Client', items: ['Angular', 'TypeScript', 'Responsive SCSS'] },
         ],
         takeaways:
-          'Demonstrates how disciplined relational modeling eliminates edge-case inventory discrepancies while maintaining snappy catalog performance across complex product hierarchies.',
+          'Delivered a robust, high-performance graduation project demonstrating complete mastery of modern enterprise .NET development, clean domain boundaries, and multi-channel system integration.',
       },
     },
     {
-      id: 'whatsapp-automation',
+      id: 'whatsapp-commerce',
       index: '02',
-      title: 'WhatsApp Automation & AI Workflows',
-      tagline: 'Event-driven customer messaging pipeline with automated triage and database synchronization.',
+      title: 'Multi-Client WhatsApp Commerce Platforms',
+      tagline: 'Delivered 15+ WhatsApp-integrated commerce platforms across Egypt, Oman, Saudi Arabia, and Iraq with full web parity.',
       category: 'API Integration & Automation',
-      featured: false,
+      featured: true,
       problem:
-        'Customer service teams frequently face volume spikes, unstructured customer inquiries, and manual data entry bottlenecks between messaging channels and core databases.',
+        'Businesses in the Gulf region lose sales when forcing customers into heavy web apps. They needed full e-commerce functionality (catalog browsing, ordering, payments, service requests) entirely inside WhatsApp chat.',
       solutionSummary:
-        'Built event-driven webhook ingestion pipelines connecting WhatsApp Cloud API with n8n workflow orchestration and AI models for automated triage, inquiry routing, and database synchronization.',
-      tags: ['Node.js', 'WhatsApp Cloud API', 'n8n', 'Webhooks', 'REST APIs'],
+        'Engineered conversational ordering workflows using Node.js and N8N integrated with Meta Cloud API, replicating complete e-commerce feature parity across diverse industries (pizza restaurant, car wash, perfumery).',
+      tags: ['Node.js', 'Meta Cloud API', 'N8N', 'Webhooks', 'REST APIs', 'PostgreSQL'],
       caseStudy: {
         challenge:
-          'Inbound WhatsApp messages arrive asynchronously in unstructured conversational formats. Businesses struggle with lost leads, duplicate CRM records, and delayed response times during off-peak hours.',
+          'WhatsApp messages arrive asynchronously without guaranteed ordering. The solution had to track user conversational states, validate cart items, process payment confirmations, and sync data into client databases without losing leads.',
         solution:
-          'Designed a resilient webhook handler that ingests incoming events, verifies signatures, and queues processing through an n8n orchestration flow with LLM classification for structured intent extraction.',
+          'Designed a resilient stateful webhook ingestion engine with idempotent event processing, n8n workflow pipelines, and live database synchronization for orders, inventory deductions, and staff escalations.',
         architectureHighlights: [
+          {
+            title: 'Full E-Commerce Parity in Chat',
+            description:
+              'Enabled catalog browsing, item selection with custom options, order placement, and delivery address verification inside WhatsApp.',
+          },
           {
             title: 'Resilient Webhook Handlers',
             description:
-              'Signature validation, idempotent message deduplication, and immediate 200 OK responses with decoupled background processing.',
+              'Signature validation, idempotent deduplication based on message IDs, and sub-second 200 OK webhook acknowledgments.',
           },
           {
-            title: 'Structured Intent Extraction',
+            title: 'Multi-Sector Adaptability',
             description:
-              'Extracts phone numbers, customer names, product requests, and urgency scores into standardized JSON schemas.',
-          },
-          {
-            title: 'Two-Way System Synchronization',
-            description:
-              'Synchronizes real-time status updates back to client databases and triggers staff alerts on escalation criteria.',
+              'Successfully deployed across restaurant ordering, car wash appointment booking, and dates & spices retail in Oman and KSA.',
           },
         ],
         keyDecisions: [
-          'Decoupled initial message receipt from heavy AI processing to respect WhatsApp webhook timeout constraints.',
-          'Implemented idempotency keys based on message IDs to prevent double-processing on network retries.',
+          'Decoupled incoming webhook reception from business workflow execution to prevent webhook timeouts.',
+          'Utilized state persistence to allow customers to resume order building seamlessly across multiple hours.',
         ],
         techStackDetailed: [
-          { category: 'Runtime & APIs', items: ['Node.js', 'Express', 'WhatsApp Business Cloud API'] },
-          { category: 'Orchestration', items: ['n8n Workflow Engine', 'Custom JS Nodes', 'Webhooks'] },
-          { category: 'Intelligence', items: ['OpenAI APIs', 'Prompt Schema Validation'] },
+          { category: 'Runtime & APIs', items: ['Node.js', 'Express', 'Meta Cloud API (WhatsApp)', 'Webhooks'] },
+          { category: 'Orchestration', items: ['n8n Engine', 'Custom JS Workflow Nodes'] },
+          { category: 'Databases', items: ['PostgreSQL', 'MySQL', 'Redis Caching'] },
         ],
         takeaways:
-          'Validates the power of event-driven architecture to transform chaotic external messaging into structured, auditable business data.',
+          'Proven ability to design and deliver high-conversion, mission-critical automation systems that drive actual business revenue for international clients.',
       },
     },
     {
-      id: 'pos-inventory-system',
+      id: 'smart-attendance-system',
       index: '03',
-      title: 'POS & Inventory Management System',
-      tagline: 'Transactional retail sales ledger with real-time multi-branch stock reconciliation.',
-      category: 'Business Systems',
+      title: 'Smart Attendance System (NFC-Based)',
+      tagline: 'Bachelor Graduation Project: 3-application architecture replacing manual paper attendance with contactless NFC authentication.',
+      category: 'Enterprise Systems & IoT',
       featured: false,
       problem:
-        'Retail operations suffer from inventory drift, double-depletion during concurrent checkouts, and system slowdowns during peak sales hours across branch locations.',
+        'University and institutional attendance relying on physical sheets suffered from proxy signing, manual tallying errors, and significant lecture time loss.',
       solutionSummary:
-        'Engineered point-of-sale business workflows, barcode scanner integrations, and an inventory ledger architecture prioritizing atomic transaction boundaries and audit trails.',
-      tags: ['Laravel', 'PHP', 'MySQL', 'REST APIs', 'Hardware Integration'],
+        'Architected a 3-tier attendance ecosystem connecting a Student Android app, Doctor Windows desktop app, and Management Windows dashboard backed by a central database.',
+      tags: ['C#', '.NET', 'NFC Technology', 'SQL Server', '3-Tier Architecture'],
       caseStudy: {
         challenge:
-          'A multi-register retail environment requires checkout transactions to be fast (< 2 seconds) while ensuring that stock quantities, cash drawer totals, and discount authorizations balance precisely without discrepancies.',
+          'Simultaneous verification of hundreds of students entering lecture halls required instant (< 500ms) validation without allowing duplicate card taps or fraudulent offline logs.',
         solution:
-          'Implemented database transactions around order creation and stock adjustment with row-level locks on inventory items, coupled with an immutable audit ledger recording every stock movement.',
+          'Engineered a synchronized client-server architecture with NFC hardware readers, validation algorithms against student enrollment rosters, and automated attendance reporting for administration.',
         architectureHighlights: [
           {
-            title: 'Atomic Checkout Transactions',
+            title: '3-Application Architecture',
             description:
-              'All line items, payment records, and stock deductions execute within single ACID boundaries, rolling back completely on any failure.',
+              'Designed cohesive interfaces for Student Android scanning, Doctor Windows lecture management, and Admin audit dashboards.',
           },
           {
-            title: 'Immutable Stock Movement Ledger',
+            title: 'Hardware NFC Protocols',
             description:
-              'Stock is never updated without an accompanying ledger entry (Sale, Return, Transfer, Adjustment), eliminating unexplained quantity drift.',
+              'Securely read and decrypted card IDs to match student records with anti-passback and duplicate-scan prevention rules.',
           },
           {
-            title: 'Hardware & Peripheral Integration',
+            title: 'Centralized Relational Ledger',
             description:
-              'Structured ESC/POS command formatting for receipt printers and fast barcode event ingestion.',
+              'SQL Server database recording lecture instances, attendance timestamps, and absence thresholds with zero data loss.',
           },
         ],
         keyDecisions: [
-          'Used database transactions with pessimistic locking on stock balance rows during checkout commits.',
-          'Designed clean REST endpoints consumed by lightweight frontend terminals.',
+          'Implemented 3-Tier architecture to isolate data access logic from Android and Windows presentation layers.',
+          'Utilized optimistic locking to handle peak concurrent taps at lecture start.',
         ],
         techStackDetailed: [
-          { category: 'Backend Framework', items: ['Laravel', 'PHP 8.2'] },
-          { category: 'Database', items: ['MySQL (InnoDB Engine)', 'ACID Transactions'] },
-          { category: 'Hardware Protocols', items: ['ESC/POS Thermal Printing', 'Barcode Scanner APIs'] },
+          { category: 'Backend & Desktop', items: ['C#', '.NET', 'Windows Forms / WPF'] },
+          { category: 'Mobile & Hardware', items: ['Android SDK', 'NFC Tag Readers'] },
+          { category: 'Database', items: ['SQL Server', 'Relational Schemas', 'Stored Procedures'] },
         ],
         takeaways:
-          'Underlines how rigorous transaction design prevents revenue loss and inventory discrepancies in day-to-day retail operations.',
+          'Showcased deep software architecture foundation, hardware protocol integration, and building reliable distributed systems during university graduation.',
+      },
+    },
+    {
+      id: 'odoo-erp-modules',
+      index: '04',
+      title: 'International Odoo ERP Custom Modules',
+      tagline: 'Custom business modules for international clients, including visa application (Iraq) and loan management (Saudi Arabia).',
+      category: 'ERP & Business Systems',
+      featured: false,
+      problem:
+        'International enterprises required specialized ERP workflows not supported by out-of-the-box software, including government visa compliance and financial loan calculations.',
+      solutionSummary:
+        'Built and deployed 3 custom Odoo modules by writing Python backend logic, complex state workflows, and PostgreSQL database queries at Madar Company.',
+      tags: ['Python', 'Odoo ERP', 'PostgreSQL', 'XML', 'Business Automation'],
+      caseStudy: {
+        challenge:
+          'Handling sensitive financial transactions in Saudi Arabia and regulatory visa approval hierarchies in Iraq with strict audit trails and zero data corruption.',
+        solution:
+          'Created modular Odoo extensions implementing automated multi-stage approval pipelines, fee schedules, document attachments, and PDF report generation.',
+        architectureHighlights: [
+          {
+            title: 'Visa Application Workflow (Iraq)',
+            description:
+              'Multi-tier verification pipeline tracking applicant documentation, consular verification, and status alerts.',
+          },
+          {
+            title: 'Loan Application System (Saudi Arabia)',
+            description:
+              'Financial computation engine calculating repayment schedules, risk evaluations, and branch authorization states.',
+          },
+          {
+            title: 'Relational PostgreSQL Modeling',
+            description:
+              'Custom models and relational constraints ensuring atomic updates across ledgers and customer profiles.',
+          },
+        ],
+        keyDecisions: [
+          'Used native Odoo ORM methods with Python to ensure full compatibility with enterprise updates.',
+          'Implemented role-based permissions preventing unauthorized stage transitions.',
+        ],
+        techStackDetailed: [
+          { category: 'Backend Engine', items: ['Python', 'Odoo Framework (v16/v17)'] },
+          { category: 'Database', items: ['PostgreSQL', 'Complex Relational Queries'] },
+          { category: 'Reporting & Views', items: ['XML', 'QWeb Reports'] },
+        ],
+        takeaways:
+          'Demonstrated expertise in enterprise ERP customization, international client collaboration, and complex domain workflow modeling.',
       },
     },
   ],
+  experienceHeader: {
+    eyebrow: 'Career Path',
+    title: 'Professional Experience',
+    description:
+      '3+ years of building backend software, enterprise training, and delivering automated client systems across the Middle East.',
+  },
+  experience: [
+    {
+      role: 'Freelance Software Developer',
+      company: 'Self-employed',
+      location: 'Remote',
+      period: '2023 – present',
+      remote: true,
+      bullets: [
+        'Delivered 15+ WhatsApp-integrated automation systems for clients across Egypt, Oman, Saudi Arabia, and Iraq by building chat-based ordering workflows using Node.js and N8N with feature parity to full web applications.',
+        'Replicated complete e-commerce functionality (ordering, payments, service requests) through chat interfaces by integrating Meta Cloud API with backend automation logic across 15+ client projects.',
+      ],
+      technologies: ['Node.js', 'N8N', 'Meta Cloud API', 'Webhooks', 'REST APIs', 'PostgreSQL / MySQL'],
+    },
+    {
+      role: 'Full Stack .NET Trainee',
+      company: 'Information Technology Institute (ITI)',
+      location: 'Qena, Egypt',
+      period: '01/2026 – 07/2026',
+      remote: false,
+      bullets: [
+        'Delivered 4 full-stack applications, including the FurniMind AI graduation project, by building 30+ RESTful API endpoints using ASP.NET Core, EF Core, and JWT authentication, following MVC architecture and Git-based code review practices.',
+        'Maintained stable application performance across all trainee projects by resolving an average of 10 bugs/defects daily, debugging with Entity Framework Core and SQL Server and documenting root causes for each fix.',
+        'Secured all built REST APIs against unauthorized access by implementing JWT-based authentication and authorization on 30+ endpoints, validating functionality through manual and integration testing before each submission.',
+      ],
+      technologies: ['ASP.NET Core', 'C#', 'Entity Framework Core', 'SQL Server', 'JWT Auth', 'REST APIs', 'Angular'],
+    },
+    {
+      role: 'Odoo Developer',
+      company: 'Madar Company',
+      location: 'Maadi, Egypt',
+      period: '11/2023 – 07/2024',
+      remote: false,
+      bullets: [
+        'Built and deployed 3 Odoo (ERP) modules for international clients by developing backend logic and front-end pages in Python, including a visa-application system (Iraq) and a loan-application system (Saudi Arabia).',
+      ],
+      technologies: ['Python', 'Odoo ERP', 'PostgreSQL', 'XML', 'Business Logic'],
+    },
+  ],
+  educationHeader: {
+    eyebrow: 'Academics',
+    title: 'Education',
+  },
+  education: [
+    {
+      degree: 'Bachelor of Computer Science',
+      institution: 'Modern Academy',
+      period: '2019 – 2023',
+      location: 'Cairo, Egypt',
+      graduationProject: 'Smart Attendance System (NFC-based, 3-application architecture)',
+    },
+  ],
+  certificatesHeader: {
+    eyebrow: 'Credentials',
+    title: 'Certificates & Intensive Programs',
+  },
+  certificates: [
+    {
+      title: 'Full Stack .NET Development',
+      issuer: 'Information Technology Institute (ITI)',
+      period: '2026',
+      url: 'https://drive.google.com/drive/folders/1gtORFZ4C65gYT_kYbB8fscnhjoU0uLSV?usp=sharing',
+    },
+  ],
   expertiseHeader: {
-    eyebrow: 'Engineering Approach',
+    eyebrow: 'Approach',
     title: 'How I Approach Technical Problems',
     description:
-      'Good backend software is quiet: it runs reliably, handles edge cases gracefully, and lets business operations proceed without friction.',
+      'Disciplined backend development: systems that run predictably, handle edge cases gracefully, and keep business data safe.',
   },
   approachPillars: [
     {
       number: '01',
-      title: 'Backend Architecture & Domain Logic',
+      title: 'Backend Architecture & Clean Boundaries',
       summary:
-        'Structuring software so core business rules remain decoupled from frameworks, user interfaces, and database drivers. Clean boundaries make systems straightforward to test, audit, and evolve over time.',
+        'Structuring software so core domain rules remain decoupled from frameworks, user interfaces, and database drivers. Clean boundaries make systems straightforward to test, audit, and evolve over time.',
       principles: [
-        'Domain-Driven Design and Clean Architecture separation',
-        'Explicit domain entities with rich internal validations',
+        'Clean Architecture, Onion Architecture, and 3-Tier separation',
+        'Explicit domain entities with rich validations and SOLID principles',
         'Command/Query separation for readable execution paths',
       ],
-      technologies: ['ASP.NET Core', 'C#', 'Clean Architecture', 'MediatR / CQRS'],
+      technologies: ['ASP.NET Core', 'C#', 'Clean Architecture', 'SOLID Principles'],
     },
     {
       number: '02',
-      title: 'API Design & Third-Party Integrations',
+      title: 'Secure API Design & Contract Standards',
       summary:
         'Designing public contracts that frontend applications and external platforms consume with confidence. Every endpoint incorporates standard HTTP conventions, structured error payloads, and idempotent guarantees.',
       principles: [
-        'Strict RESTful conventions and OpenAPI specifications',
-        'Idempotency keys for financial and state-mutating requests',
+        'Strict RESTful conventions and OpenAPI / Swagger specifications',
+        'JWT claims-based authentication and role-based authorization',
         'Signature verification and replay protection on webhooks',
       ],
-      technologies: ['REST APIs', 'Webhooks', 'OAuth2 & JWT', 'OpenAPI'],
+      technologies: ['REST APIs', 'JWT', 'Swagger', 'Scalar', 'Postman'],
     },
     {
       number: '03',
-      title: 'Database Design & Relational Modeling',
+      title: 'Database Architecture & Query Optimization',
       summary:
-        'A backend application is only as resilient as its data model. I focus on normalized relational schemas, disciplined indexing strategies, safe migrations, and optimizing queries to prevent bottlenecks.',
+        'A backend application is only as resilient as its data model. I focus on normalized relational schemas, disciplined indexing strategies, safe migrations, and optimizing queries to eliminate bottlenecks.',
       principles: [
-        'Normalization to preserve relational integrity and prevent anomalies',
-        'Composite and covering indexes tailored to hot query paths',
+        'Relational normalization to prevent data redundancy and anomalies',
+        'Index optimization and query refactoring (EF Core `AsNoTracking`, split queries)',
         'Concurrency tokens to avoid accidental silent data overwrites',
       ],
-      technologies: ['SQL Server', 'PostgreSQL', 'EF Core', 'ACID Transactions'],
+      technologies: ['SQL Server', 'PostgreSQL', 'EF Core', 'LINQ', 'MongoDB'],
     },
     {
       number: '04',
-      title: 'Payment Gateways & Messaging Channels',
+      title: 'Automation Workflows & Third-Party Integrations',
       summary:
-        'Financial transactions and communication pipelines demand zero tolerance for unhandled exceptions. I build explicit state machines that track checkout from initiation to webhook verification.',
+        'Connecting disparate operational tools into automated workflows. Building event-driven pipelines that link webhooks with WhatsApp Cloud API and databases to remove manual bottlenecks.',
       principles: [
-        'Server-to-server confirmation; never rely solely on client-side status',
-        'Strict state transitions: Pending → Completed or Failed → Refunded',
-        'Graceful fallbacks and alert notifications during gateway downtime',
+        'Multi-step workflow orchestration using n8n and Node.js',
+        'Idempotent message deduplication and decoupled background processing',
+        'Two-way system synchronization between messaging and core databases',
       ],
-      technologies: ['Payment Gateways', 'WhatsApp Cloud API', 'Webhooks', 'SMS Services'],
+      technologies: ['N8N', 'Node.js', 'Meta Cloud API', 'Webhooks', 'REST APIs'],
     },
     {
       number: '05',
-      title: 'Pragmatic Automation & AI Integration',
+      title: 'Debugging, Root-Cause Troubleshooting & Quality',
       summary:
-        'Connecting disparate operational tools into automated workflows. Applying AI models where they provide genuine utility, such as parsing unstructured messages and categorizing inquiries into structured database records.',
+        'Proven ability to detect issues and troubleshoot their root causes quickly, resolving 10+ defects daily during intensive ITI training and maintaining rock-solid production stability under tight deadlines.',
       principles: [
-        'Multi-step workflow orchestration using n8n and background workers',
-        'Strict schema enforcement on LLM outputs (JSON Mode)',
-        'Human-in-the-loop escalation paths for edge cases',
+        'Systematic root-cause analysis and clear fix documentation',
+        'Comprehensive manual and integration testing before deployments',
+        'Git-based code reviews and agile collaboration practices',
       ],
-      technologies: ['n8n', 'Node.js', 'Background Workers', 'LLM Structured Output'],
+      technologies: ['Git / GitHub', 'Visual Studio', 'Integration Testing', 'Code Reviews'],
     },
   ],
   servicesHeader: {
-    eyebrow: 'Services',
+    eyebrow: 'Offerings',
     title: 'Areas of Collaboration',
     description:
-      'Clear, practical engineering capabilities for companies and clients seeking dependable backend infrastructure, integrations, and business automation.',
+      'Practical engineering capabilities for companies seeking dependable backend infrastructure, integrations, and business automation.',
   },
   services: [
     {
       index: '01',
-      title: 'Backend API & Microservice Development',
+      title: 'ASP.NET Core Web API & Backend Development',
       description:
         'Build high-performance, maintainable APIs that power web and mobile applications with dependable business logic, security, and rock-solid uptime.',
       deliverables: [
         'Clean Architecture API solution structure (.NET / ASP.NET Core)',
-        'Authentication and role-based authorization (JWT, OAuth2)',
-        'Comprehensive OpenAPI / Swagger documentation',
+        'Authentication and role-based authorization (JWT, claims-based)',
+        'Comprehensive OpenAPI / Swagger / Scalar documentation',
       ],
     },
     {
       index: '02',
-      title: 'Payment Gateways & Third-Party Integrations',
+      title: 'WhatsApp Automation & Meta Cloud API Integrations',
       description:
-        'Connect your platform with regional payment gateways, messaging providers, and enterprise software without data drops or sync failures.',
+        'Automate customer ordering, inquiries, appointment booking, and notifications directly inside WhatsApp with feature parity to full web apps.',
       deliverables: [
-        'Secure webhook listeners with signature verification',
-        'Idempotent transaction and payment reconciliation',
-        'Automated retry mechanisms with error alerts',
-      ],
-    },
-    {
-      index: '03',
-      title: 'Workflow Automation & Messaging Pipelines',
-      description:
-        'Automate repetitive operational tasks, customer intake from WhatsApp or email, and route validated data straight into your core databases.',
-      deliverables: [
-        'Custom event-driven workflow pipelines (n8n / Node.js)',
-        'AI-assisted lead and message classification',
+        'Custom conversational workflows (Node.js & n8n)',
+        'Secure webhook listeners with signature verification and retry logic',
         'Real-time database and CRM synchronization',
       ],
     },
     {
-      index: '04',
-      title: 'Database Architecture & Query Optimization',
+      index: '03',
+      title: 'Enterprise ERP & Odoo Custom Modules',
       description:
-        'Eliminate slow queries, resolve concurrency issues, and design scalable schemas that handle growth without needing constant emergency fixes.',
+        'Design, build, and deploy custom business logic, approval workflows, and specialized modules tailored to your organizational requirements.',
       deliverables: [
-        'Schema review and normalization modeling',
-        'Index optimization and execution plan analysis',
-        'EF Core query refactoring (`AsNoTracking`, split queries)',
+        'Custom Python backend logic and PostgreSQL schema extensions',
+        'Multi-stage approval hierarchies and regulatory compliance checks',
+        'Custom reporting and third-party data synchronization',
       ],
     },
     {
-      index: '05',
-      title: 'System Improvements & Legacy Modernization',
+      index: '04',
+      title: 'Database Design, Optimization & EF Core Refactoring',
       description:
-        'Stabilize existing backend applications, refactor technical debt, add structured logging, and prepare legacy codebases for new feature additions.',
+        'Eliminate slow queries, resolve concurrency issues, and design scalable relational schemas that handle growth without constant emergency fixes.',
       deliverables: [
-        'Codebase audit and architecture review',
-        'Refactoring legacy controllers into clean domain services',
-        'Structured logging and error tracking integration',
+        'Relational schema design and normalization review',
+        'EF Core query optimization (`AsNoTracking`, projection queries)',
+        'Indexing strategies for high-frequency search and transaction tables',
       ],
     },
   ],
   about: {
-    eyebrow: 'About Me',
-    title: 'A Focus on Clarity, Reliability, and Real Utility',
+    eyebrow: 'About',
+    title: 'Crafting Predictable, Resilient Backend Systems',
     leadParagraph:
-      'I am Saleh Mohamed, a software engineer specialized in backend architecture, .NET ecosystems, and systems integration. I enjoy building software where business requirements are translated into clean, predictable, and resilient code.',
+      'I am Saleh Mohamed Abdelgaber, a Software Engineer and Backend .NET Developer based in Cairo, Egypt. I specialize in building reliable web APIs, scalable database architectures, and automated business integrations.',
     bodyParagraphs: [
-      'My focus is on the backbone of software applications: the APIs that handle user traffic, the databases that preserve transactional truth, and the integrations that keep disparate business tools synchronized.',
-      'Whether collaborating with an engineering team on an international product, supporting Gulf-region businesses with regional payment and messaging integrations, or crafting automation pipelines, I prioritize code clarity and pragmatic engineering over unnecessary complexity.',
-      'I value clear communication, honest technical trade-offs, and building systems that teammates can maintain and extend with confidence long after deployment.',
+      'My journey combines intensive full-stack .NET software engineering at the Information Technology Institute (ITI) with 3+ years of delivering production automation and ERP systems for international clients across Egypt, Saudi Arabia, Oman, and Iraq.',
+      'During my time at ITI, I built 4 full-stack applications including the FurniMind AI graduation project with 30+ secured API endpoints, maintaining a record of resolving 10+ defects daily with deep EF Core and SQL Server root-cause debugging.',
+      'As a freelance developer, I have engineered 15+ WhatsApp-integrated commerce platforms with full web parity using Node.js and N8N, helping businesses automate ordering, payments, and customer workflows directly through chat.',
+      'I believe great backend software is quiet, predictable under load, and straightforward for teammates to maintain and evolve.',
     ],
     coreValues: [
       {
         title: 'Pragmatism Over Cleverness',
-        description: 'Simple, readable code with clear intent is always superior to convoluted cleverness.',
+        description: 'Simple, readable code with explicit domain intent is always superior to convoluted cleverness.',
       },
       {
         title: 'Data Integrity First',
@@ -348,36 +455,42 @@ export const PORTFOLIO_DATA_EN: PortfolioData = {
     ],
     toolkit: [
       {
-        category: 'Core Runtimes & Languages',
-        items: ['C#', 'TypeScript', 'JavaScript (Node.js)', 'PHP', 'SQL'],
+        category: 'Backend (Professional)',
+        items: ['ASP.NET Core', 'C#', 'EF Core', 'LINQ', 'JWT', 'RESTful API', 'MVC', 'Odoo (Python)', 'Node.js'],
       },
       {
-        category: 'Frameworks & Platforms',
-        items: ['ASP.NET Core', '.NET 8 / 9', 'Entity Framework Core', 'Angular', 'Laravel', 'Express.js'],
+        category: 'Databases (Professional)',
+        items: ['SQL Server', 'Database Design & Optimization', 'PostgreSQL', 'MongoDB'],
       },
       {
-        category: 'Databases & Tools',
-        items: ['SQL Server', 'PostgreSQL', 'MySQL', 'n8n', 'Git / GitHub', 'Docker', 'Postman'],
+        category: 'Architecture & Principles',
+        items: ['Clean Architecture', 'Onion Architecture', '3-Tier Architecture', 'SOLID Principles', 'Design Patterns'],
       },
       {
-        category: 'Architectural Practices',
-        items: ['Clean Architecture', 'RESTful API Design', 'Webhook Systems', 'Idempotency', 'Relational Modeling'],
+        category: 'Tools & Practices',
+        items: ['Git / GitHub', 'Visual Studio', 'VS Code', 'Swagger', 'Postman', 'Scalar', 'N8N', 'Code Reviews', 'Debugging & Root-Cause Troubleshooting'],
+      },
+      {
+        category: 'Frontend & Foundations',
+        items: ['Angular', 'JavaScript (ES6+)', 'C++', 'OOP', 'Data Structures', 'HTML5', 'CSS3', 'Bootstrap'],
       },
     ],
   },
   contact: {
-    eyebrow: 'Contact',
-    title: "Let's Start a Conversation",
+    eyebrow: 'Connect',
+    title: "Let's Build Something Dependable",
     subtitle:
-      'Whether you are an engineering manager looking for a dedicated backend developer or a business seeking custom API integrations, I would welcome hearing from you.',
+      'Whether you are hiring a dedicated Backend .NET Developer for your engineering team or seeking custom API integrations and automation systems, feel free to reach out directly.',
     directChannelsTitle: 'Direct Channels',
-    directChannelsHint: 'Verified profiles and direct communication:',
+    directChannelsHint: 'Verified profiles and direct communication channels:',
     emailLabel: 'Email',
+    phoneLabel: 'Phone',
     linkedinLabel: 'LinkedIn',
     githubLabel: 'GitHub',
-    cvLabel: 'Curriculum Vitae',
+    cvLabel: 'Curriculum Vitae (PDF)',
+    certificatesLabel: 'ITI Certificates (Google Drive)',
     form: {
-      title: 'Send a Message',
+      title: 'Send a Direct Message',
       nameLabel: 'Your Name or Company',
       namePlaceholder: 'Alex Reed or TechCorp',
       emailLabel: 'Email Address',
@@ -386,26 +499,27 @@ export const PORTFOLIO_DATA_EN: PortfolioData = {
       types: [
         { value: 'backend-role', label: 'Backend / .NET Engineering Role' },
         { value: 'api-integration', label: 'API & Third-Party Integration Project' },
-        { value: 'workflow-automation', label: 'Workflow & Messaging Automation' },
-        { value: 'system-consulting', label: 'Database & Architecture Consulting' },
+        { value: 'whatsapp-automation', label: 'WhatsApp & Messaging Automation' },
+        { value: 'odoo-consulting', label: 'Odoo ERP / Business Systems' },
+        { value: 'database-optimization', label: 'Database & Architecture Consulting' },
         { value: 'other', label: 'General Inquiry' },
       ],
       messageLabel: 'Project Context or Role Details',
       messagePlaceholder:
         'Please describe the scope, timeline, and key technical requirements of your inquiry...',
       submitButton: 'Send Message via Email',
-      submittingButton: 'Preparing...',
+      submittingButton: 'Preparing Message...',
       successMessage:
-        'Your inquiry has been prepared. Your email client will open with the formatted message, or you can copy details directly.',
+        'Your inquiry has been prepared! Your email client will open with the prefilled message.',
       errorMessage: 'Please fill in all required fields with valid information before proceeding.',
       mailtoPrompt:
-        'Submitting opens your default email client with your message pre-filled to ensure direct, unintercepted communication.',
+        'Submitting opens your default email client with your message pre-filled for direct communication.',
     },
   },
   footer: {
-    tagline: 'Crafting reliable backend systems with discipline, clarity, and purpose.',
-    copyright: `© ${new Date().getFullYear()} Saleh Mohamed. All rights reserved.`,
-    statusText: 'Available for Remote & Hybrid Opportunities · Gulf (UTC+3) & Global',
+    tagline: 'Engineering reliable backend systems with discipline, clarity, and purpose.',
+    copyright: `© ${new Date().getFullYear()} Saleh Mohamed Abdelgaber. All rights reserved.`,
+    statusText: 'Open for Backend Roles & Selected Contracts · Gulf & Global Remote',
     backToTop: 'Back to Top ↑',
   },
 };
