@@ -13,7 +13,6 @@ import { PORTFOLIO_CONFIG } from '../../core/data/portfolio.config';
 export class FooterComponent {
   readonly langService = inject(LanguageService);
   readonly config = PORTFOLIO_CONFIG;
-  readonly currentYear = new Date().getFullYear();
 
   scrollToTop(): void {
     if (typeof window !== 'undefined') {

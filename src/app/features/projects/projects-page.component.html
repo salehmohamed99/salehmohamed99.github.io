@@ -2,93 +2,68 @@
 @let isRtl = langService.isRtl();
 @let workHeader = data.workHeader;
 
-<div class="page-container content-flow">
-  <!-- Page Header -->
-  <header class="page-header">
-    <span class="page-eyebrow">{{ workHeader.eyebrow }}</span>
-    <h1 class="page-title">{{ workHeader.title }}</h1>
-    <p class="page-lead">
-      {{ workHeader.description }}
-    </p>
+<main class="container" id="main-content" tabindex="-1">
+  <header class="subpage-header">
+    <span class="eyebrow">{{ workHeader.eyebrow }}</span>
+    <h1 class="subpage-title">{{ isRtl ? 'جميع المشاريع ودراسات الحالة' : 'Projects & Case Studies' }}</h1>
+    <p class="subpage-lead">{{ workHeader.description }}</p>
 
-    <!-- Filter Pills -->
-    <div class="filters-row">
-      <button
-        type="button"
-        class="filter-pill"
-        [class.active]="selectedFilter() === 'all'"
-        (click)="setFilter('all')"
-      >
-        {{ isRtl ? 'جميع المشاريع' : 'All Projects' }}
+    <div class="filters-row" role="tablist" aria-label="Filter projects">
+      <button type="button" class="filter-pill" [class.active]="selectedFilter() === 'all'" (click)="setFilter('all')">
+        {{ isRtl ? 'الكل (6)' : 'All Projects (6)' }}
       </button>
-      <button
-        type="button"
-        class="filter-pill"
-        [class.active]="selectedFilter() === 'dotnet'"
-        (click)="setFilter('dotnet')"
-      >
-        .NET / ASP.NET Core
+      <button type="button" class="filter-pill" [class.active]="selectedFilter() === 'dotnet'" (click)="setFilter('dotnet')">
+        {{ isRtl ? '.NET والباك إند' : '.NET & Backend' }}
       </button>
-      <button
-        type="button"
-        class="filter-pill"
-        [class.active]="selectedFilter() === 'automation'"
-        (click)="setFilter('automation')"
-      >
-        WhatsApp & Automation
+      <button type="button" class="filter-pill" [class.active]="selectedFilter() === 'ai-automation'" (click)="setFilter('ai-automation')">
+        {{ isRtl ? 'الذكاء الاصطناعي والأتمتة' : 'AI & Automation' }}
       </button>
-      <button
-        type="button"
-        class="filter-pill"
-        [class.active]="selectedFilter() === 'systems'"
-        (click)="setFilter('systems')"
-      >
-        Enterprise Systems & ERP
+      <button type="button" class="filter-pill" [class.active]="selectedFilter() === 'erp-systems'" (click)="setFilter('erp-systems')">
+        {{ isRtl ? 'أنظمة ERP و NFC' : 'ERP & Systems' }}
       </button>
     </div>
   </header>
 
-  <div class="section-separator" aria-hidden="true"></div>
-
-  <!-- Projects List -->
-  <div class="projects-list">
+  <div class="projects-grid-page">
     @for (project of filteredProjects(); track project.id) {
-      <article class="project-card" [class.featured]="project.featured">
+      <article class="proj-card glass-card" [class.featured]="project.featured">
         <div class="card-top">
-          <div class="title-meta">
-            <div class="index-cat">
-              <span class="proj-num">{{ project.index }}</span>
-              <span class="sep">/</span>
-              <span class="proj-cat">{{ project.category }}</span>
-            </div>
-            <h2 class="project-title">{{ project.title }}</h2>
-          </div>
-
-          <button type="button" class="view-study-btn" (click)="openCaseStudy(project)">
-            <span>{{ workHeader.viewCaseStudy }}</span>
-            <svg viewBox="0 0 20 20" fill="currentColor" class="arrow-svg" aria-hidden="true">
-              <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/>
-            </svg>
-          </button>
+          <span class="proj-idx">{{ project.index }}</span>
+          <span class="proj-subtitle">{{ project.subtitle }}</span>
+          @if (project.featured) {
+            <span class="featured-pill">{{ isRtl ? 'مميز' : 'Featured' }}</span>
+          }
         </div>
 
-        <p class="project-tagline">{{ project.tagline }}</p>
-        <p class="project-summary">{{ project.solutionSummary }}</p>
+        <h2 class="proj-title">{{ project.title }}</h2>
+        <p class="proj-summary">{{ project.summary }}</p>
 
-        <div class="project-tags">
-          @for (tag of project.tags; track $index) {
-            <span class="tech-tag">{{ tag }}</span>
+        <ul class="contrib-bullets">
+          @for (item of project.myContribution.slice(0, 2); track $index) {
+            <li>{{ item }}</li>
           }
+        </ul>
+
+        <div class="project-tech">
+          @for (tag of project.tags; track tag) {
+            <span>{{ tag }}</span>
+          }
+        </div>
+
+        <div class="card-actions">
+          <a [routerLink]="['/projects', project.id]" class="case-link">
+            <span>{{ workHeader.viewCaseStudy }}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <button type="button" class="preview-btn" (click)="openCaseStudy(project)">
+            {{ workHeader.quickPreview }}
+          </button>
         </div>
       </article>
     }
   </div>
-</div>
+</main>
 
-<!-- Interactive Case Study Drawer Modal -->
 @if (activeCaseStudy(); as activeProj) {
-  <app-case-study-modal
-    [project]="activeProj"
-    (close)="closeCaseStudy()"
-  ></app-case-study-modal>
+  <app-case-study-modal [project]="activeProj" (close)="closeCaseStudy()"></app-case-study-modal>
 }

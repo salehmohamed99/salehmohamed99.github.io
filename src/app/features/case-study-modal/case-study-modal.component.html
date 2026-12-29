@@ -1,17 +1,17 @@
 @let isRtl = langService.isRtl();
+@let data = langService.data();
 @let cs = project.caseStudy;
 
 <div class="modal-backdrop" (click)="onBackdropClick($event)" role="dialog" aria-modal="true" [attr.aria-label]="project.title">
   <div class="modal-drawer">
-    <!-- Modal Header -->
     <div class="modal-header">
       <div class="header-info">
         <span class="project-num">{{ project.index }}</span>
         <span class="sep">/</span>
-        <span class="project-cat">{{ project.category }}</span>
+        <span class="project-cat">{{ project.subtitle }}</span>
       </div>
 
-      <button type="button" class="close-btn" (click)="closeModal()" aria-label="Close Case Study">
+      <button type="button" class="close-btn" (click)="closeModal()" [attr.aria-label]="data.workHeader.closeCaseStudy">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -19,97 +19,59 @@
       </button>
     </div>
 
-    <!-- Modal Content -->
     <div class="modal-body">
-      <!-- Title & Summary -->
       <div class="project-heading-block">
         <h2 class="project-title">{{ project.title }}</h2>
-        <p class="project-tagline">{{ project.tagline }}</p>
+        <p class="project-tagline">{{ project.summary }}</p>
       </div>
 
-      <!-- Tech Tags -->
-      <div class="tech-tags-cloud">
-        @for (tag of project.tags; track $index) {
-          <span class="editorial-tag">{{ tag }}</span>
+      <div class="project-tech">
+        @for (tag of project.tags; track tag) {
+          <span>{{ tag }}</span>
         }
       </div>
 
       <div class="modal-divider"></div>
 
-      <!-- Challenge -->
       <section class="modal-section">
-        <div class="section-title-line">
-          <span class="section-idx">01</span>
-          <h3 class="section-heading">{{ isRtl ? 'التحدي الهندسي ومتطلبات النظام' : 'Architectural Challenge & Context' }}</h3>
-        </div>
-        <p class="section-text">{{ cs.challenge }}</p>
+        <h3><span class="section-idx">01</span> {{ isRtl ? 'التحدي التقني' : 'Technical Challenge' }}</h3>
+        <p>{{ cs.challenge }}</p>
       </section>
 
-      <!-- Solution -->
       <section class="modal-section">
-        <div class="section-title-line">
-          <span class="section-idx">02</span>
-          <h3 class="section-heading">{{ isRtl ? 'الحل المعماري والتنفيذ البرمجي' : 'Architectural Solution & Design' }}</h3>
-        </div>
-        <p class="section-text">{{ cs.solution }}</p>
-
-        <!-- Highlights -->
-        <div class="highlights-grid">
-          @for (item of cs.architectureHighlights; track item.title) {
-            <div class="highlight-card">
-              <h4 class="highlight-title">{{ item.title }}</h4>
-              <p class="highlight-desc">{{ item.description }}</p>
-            </div>
-          }
-        </div>
-      </section>
-
-      <!-- Key Decisions -->
-      <section class="modal-section">
-        <div class="section-title-line">
-          <span class="section-idx">03</span>
-          <h3 class="section-heading">{{ isRtl ? 'القرارات المعمارية الرئيسية' : 'Key Engineering Trade-offs' }}</h3>
-        </div>
+        <h3><span class="section-idx">02</span> {{ data.workHeader.contributionLabel }}</h3>
+        <p>{{ cs.solution }}</p>
         <ul class="decisions-list">
-          @for (decision of cs.keyDecisions; track $index) {
-            <li class="decision-item">
-              <span class="bullet" aria-hidden="true">—</span>
-              <span>{{ decision }}</span>
-            </li>
+          @for (item of project.myContribution; track $index) {
+            <li>{{ item }}</li>
           }
         </ul>
       </section>
 
-      <!-- Tech Stack Breakdown -->
       <section class="modal-section">
-        <div class="section-title-line">
-          <span class="section-idx">04</span>
-          <h3 class="section-heading">{{ isRtl ? 'المنظومة التقنية المفصلة' : 'Component Stack' }}</h3>
-        </div>
-        <div class="stack-categories">
-          @for (cat of cs.techStackDetailed; track cat.category) {
-            <div class="stack-category-box">
-              <span class="stack-cat-title">{{ cat.category }}</span>
-              <div class="stack-items">
-                @for (tech of cat.items; track $index) {
-                  <span class="editorial-tag">{{ tech }}</span>
-                }
-              </div>
-            </div>
+        <h3><span class="section-idx">03</span> {{ isRtl ? 'النتائج الموثّقة' : 'Documented Results' }}</h3>
+        <ul class="decisions-list">
+          @for (res of cs.results; track $index) {
+            <li>{{ res }}</li>
           }
-        </div>
+        </ul>
+        @if (cs.independentNote) {
+          <p class="independent-note">{{ cs.independentNote }}</p>
+        }
       </section>
 
-      <!-- Takeaways -->
       <div class="takeaways-box">
-        <span class="takeaways-label">{{ isRtl ? 'الخلاصة الهندسية' : 'Engineering Takeaway' }}</span>
-        <p class="takeaways-text">{{ cs.takeaways }}</p>
+        <span class="takeaways-label">{{ isRtl ? 'الخلاصة' : 'Key Takeaway' }}</span>
+        <p>{{ cs.takeaways }}</p>
       </div>
 
-      <!-- Action Footer -->
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" (click)="closeModal()">
-          <span>{{ isRtl ? 'إغلاق التفاصيل' : 'Close Case Study' }}</span>
+        <a [routerLink]="['/projects', project.id]" class="btn-neon" (click)="closeModal()">
+          <span>{{ isRtl ? 'فتح صفحة دراسة الحالة الكاملة' : 'Open Full Case Study Page' }}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <button type="button" class="btn-ghost" (click)="closeModal()">
+          {{ data.workHeader.closeCaseStudy }}
         </button>
       </div>
     </div>

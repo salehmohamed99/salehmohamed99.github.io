@@ -38,7 +38,6 @@ export class LanguageService {
         return;
       }
 
-      // Check browser language preference (starts with 'ar' -> Arabic)
       const browserPref = navigator.language?.toLowerCase() || '';
       if (browserPref.startsWith('ar')) {
         this.setLanguage('ar', false);
@@ -60,18 +59,17 @@ export class LanguageService {
       root.setAttribute('lang', newLang);
       root.setAttribute('dir', dir);
 
-      // Dynamically update document title based on language
       if (newLang === 'ar') {
-        document.title = 'صالح محمد — مهندس برمجيات وتطوير الأنظمة الخلفية (.NET / APIs)';
+        document.title = 'صالح محمد عبد الجابر | مطور باك إند دوت نت | تطبيقات الذكاء الاصطناعي والأتمتة';
       } else {
-        document.title = 'Saleh Mohamed — Software Engineer // Backend & Systems Integrations';
+        document.title = 'Saleh Mohamed Abdelgaber | .NET Backend Developer | AI Applications & Automation';
       }
 
       if (persist) {
         try {
           localStorage.setItem(LANG_STORAGE_KEY, newLang);
         } catch {
-          // Ignore localStorage errors
+          // Ignore storage errors
         }
       }
     }

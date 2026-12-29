@@ -1,168 +1,130 @@
 @let data = langService.data();
 @let isRtl = langService.isRtl();
 @let about = data.about;
-@let experiences = data.experience;
-@let educations = data.education;
-@let certificates = data.certificates;
 
-<div class="page-container content-flow">
-  <!-- Page Header -->
-  <header class="page-header">
-    <span class="page-eyebrow">{{ isRtl ? 'عن المهندس والمسيرة' : 'About & Experience' }}</span>
-    <h1 class="page-title">{{ isRtl ? 'المسيرة المهنية والخبرات' : 'Background & Career' }}</h1>
-    <p class="page-lead">
-      {{ about.leadParagraph }}
-    </p>
+<main class="container" id="main-content" tabindex="-1">
+  <header class="subpage-header">
+    <span class="eyebrow">{{ about.eyebrow }}</span>
+    <h1 class="subpage-title">{{ about.title }}</h1>
+    <p class="subpage-lead">{{ about.leadParagraph }}</p>
   </header>
 
-  <div class="section-separator" aria-hidden="true"></div>
+  <section class="glass-card about-block">
+    @for (p of about.bodyParagraphs; track $index) {
+      <p class="body-paragraph">{{ p }}</p>
+    }
 
-  <!-- Narrative & Values Section -->
-  <section class="section-row" id="story" aria-label="Story">
-    <h2 class="section-label">{{ isRtl ? 'الرؤية والأسلوب' : 'Approach' }}</h2>
-
-    <div class="section-body">
-      <div class="narrative-paragraphs">
-        @for (p of about.bodyParagraphs; track $index) {
-          <p class="body-text">{{ p }}</p>
-        }
-      </div>
-
-      <div class="values-flow">
-        @for (val of about.coreValues; track val.title) {
-          <div class="value-item">
-            <strong class="value-name">{{ val.title }}</strong>
-            <p class="value-desc">{{ val.description }}</p>
-          </div>
-        }
-      </div>
-    </div>
-  </section>
-
-  <div class="section-separator" aria-hidden="true"></div>
-
-  <!-- Work Experience Timeline -->
-  <section class="section-row" id="experience" aria-label="Experience">
-    <h2 class="section-label">{{ isRtl ? 'الخبرات المهنية' : 'Experience' }}</h2>
-
-    <div class="section-body">
-      <div class="experience-list">
-        @for (exp of experiences; track exp.role + exp.company) {
-          <article class="exp-card">
-            <div class="exp-header">
-              <div class="role-company">
-                <h3 class="role-title">{{ exp.role }}</h3>
-                <span class="company-name">{{ exp.company }}</span>
-              </div>
-              <div class="exp-meta">
-                <span class="period-badge">{{ exp.period }}</span>
-                <span class="location-text">
-                  {{ exp.location }}
-                  @if (exp.remote) {
-                    · {{ isRtl ? 'عن بُعد' : 'Remote' }}
-                  }
-                </span>
-              </div>
-            </div>
-
-            <ul class="bullets-list">
-              @for (bullet of exp.bullets; track $index) {
-                <li class="bullet-item">
-                  <span class="bullet-dot" aria-hidden="true">—</span>
-                  <span>{{ bullet }}</span>
-                </li>
-              }
-            </ul>
-
-            <div class="exp-techs">
-              @for (tech of exp.technologies; track $index) {
-                <span class="tech-pill">{{ tech }}</span>
-              }
-            </div>
-          </article>
-        }
-      </div>
-    </div>
-  </section>
-
-  <div class="section-separator" aria-hidden="true"></div>
-
-  <!-- Education & Certificates -->
-  <section class="section-row" id="education" aria-label="Education & Credentials">
-    <h2 class="section-label">{{ isRtl ? 'التعليم والشهادات' : 'Credentials' }}</h2>
-
-    <div class="section-body">
-      <!-- Education -->
-      <div class="credentials-block">
-        <h3 class="subsection-title">{{ isRtl ? 'التعليم الجامعي' : 'Education' }}</h3>
-        <div class="credential-cards">
-          @for (edu of educations; track edu.degree) {
-            <div class="credential-card">
-              <div class="card-head">
-                <span class="card-title">{{ edu.degree }}</span>
-                <span class="period-badge">{{ edu.period }}</span>
-              </div>
-              <span class="card-sub">{{ edu.institution }} · {{ edu.location }}</span>
-              @if (edu.graduationProject) {
-                <p class="card-note">
-                  <strong>{{ isRtl ? 'مشروع التخرج: ' : 'Graduation Project: ' }}</strong>
-                  {{ edu.graduationProject }}
-                </p>
-              }
-            </div>
-          }
+    <div class="values-grid">
+      @for (val of about.coreValues; track val.title) {
+        <div class="value-card">
+          <h3>{{ val.title }}</h3>
+          <p>{{ val.description }}</p>
         </div>
-      </div>
-
-      <!-- Certificates -->
-      <div class="credentials-block">
-        <h3 class="subsection-title">{{ isRtl ? 'الشهادات والبرامج المكثفة' : 'Certificates' }}</h3>
-        <div class="credential-cards">
-          @for (cert of certificates; track cert.title) {
-            <div class="credential-card">
-              <div class="card-head">
-                <span class="card-title">{{ cert.title }}</span>
-                @if (cert.period) {
-                  <span class="period-badge">{{ cert.period }}</span>
-                }
-              </div>
-              <span class="card-sub">{{ cert.issuer }}</span>
-              @if (cert.url) {
-                <div class="card-action">
-                  <a [href]="cert.url" target="_blank" rel="noopener noreferrer" class="cert-link">
-                    <span>{{ isRtl ? 'استعراض الشهادات في Google Drive' : 'View Certificates on Google Drive' }}</span>
-                    <svg viewBox="0 0 20 20" fill="currentColor" class="arrow-svg" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/>
-                    </svg>
-                  </a>
-                </div>
-              }
-            </div>
-          }
-        </div>
-      </div>
+      }
     </div>
   </section>
 
-  <div class="section-separator" aria-hidden="true"></div>
+  <section>
+    <h2 class="section-title">{{ data.experienceHeader.title }}</h2>
 
-  <!-- Tech Stack Grid -->
-  <section class="section-row" id="skills" aria-label="Skills & Technologies">
-    <h2 class="section-label">{{ isRtl ? 'المهارات والتقنيات' : 'Tech Stack' }}</h2>
-
-    <div class="section-body">
-      <div class="tech-stack-groups">
-        @for (cat of about.toolkit; track cat.category) {
-          <div class="tech-category-box">
-            <span class="cat-label">{{ cat.category }}</span>
-            <div class="cat-tags">
-              @for (item of cat.items; track $index) {
-                <span class="tech-badge">{{ item }}</span>
-              }
+    <div class="exp-stack">
+      @for (exp of data.experience; track exp.role + exp.company) {
+        <article class="glass-card exp-item" [class.is-training]="exp.kind === 'training'">
+          <div class="exp-head">
+            <div class="role-row">
+              <h3>{{ exp.role }}</h3>
+              <span class="kind-badge" [class]="'kind-' + exp.kind">{{ exp.badgeLabel }}</span>
             </div>
+            <span class="period">{{ exp.period }}</span>
           </div>
+          <div class="company-line">{{ exp.company }} · {{ exp.location }}</div>
+          <ul class="bullet-list">
+            @for (b of exp.bullets; track $index) {
+              <li>{{ b }}</li>
+            }
+          </ul>
+          <div class="project-tech">
+            @for (t of exp.technologies; track t) {
+              <span>{{ t }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">{{ data.skillsHeader.title }}</h2>
+    <div class="skills-grid">
+      @for (cat of data.skillCategories; track cat.id) {
+        <div class="glass-card skill-card">
+          <h3>
+            <i [class]="cat.iconClass" [style.color]="cat.iconColor" aria-hidden="true"></i>
+            {{ cat.title }}
+          </h3>
+          <div class="skill-group">
+            @for (item of cat.items; track item.name) {
+              <span class="skill-badge">
+                <i [class]="item.iconClass" [style.color]="item.color || null" aria-hidden="true"></i>
+                <span>{{ item.name }}</span>
+              </span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">{{ data.educationHeader.title }}</h2>
+    <div class="glass-card edu-box">
+      @for (edu of data.education; track edu.degree) {
+        <div class="edu-row">
+          <div>
+            <h3>{{ edu.degree }}</h3>
+            <p class="muted">{{ edu.institution }} · {{ edu.location }}</p>
+            @if (edu.graduationProject) {
+              <p class="grad-note">
+                <strong>{{ isRtl ? 'مشروع التخرج:' : 'Graduation Project:' }}</strong>
+                {{ edu.graduationProject }}
+              </p>
+            }
+          </div>
+          <span class="period-pill">{{ edu.period }}</span>
+        </div>
+      }
+
+      <div class="divider"></div>
+
+      @for (cert of data.certificates; track cert.title) {
+        <div class="edu-row">
+          <div>
+            <span class="kind-badge kind-training">{{ data.educationHeader.credentialsSubtitle }}</span>
+            <h3 class="cert-heading">{{ cert.title }}</h3>
+            <p class="muted">{{ cert.issuer }} · {{ cert.period }}</p>
+            @if (cert.url) {
+              <a [href]="cert.url" target="_blank" rel="noopener noreferrer" class="cert-link">
+                {{ isRtl ? 'عرض الشهادة' : 'View Certificate' }} →
+              </a>
+            }
+          </div>
+        </div>
+      }
+
+      <div class="divider"></div>
+
+      <div class="lang-row">
+        <strong>{{ data.educationHeader.languagesLabel }}:</strong>
+        @for (l of data.languages; track l.name) {
+          <span class="skill-badge">{{ l.name }} ({{ l.proficiency }})</span>
         }
       </div>
     </div>
   </section>
-</div>
+
+  <div class="about-cta">
+    <a [href]="config.social.cvUrl" [attr.download]="config.social.cvFilename" class="btn-neon">
+      {{ data.hero.downloadCvLabel }}
+    </a>
+  </div>
+</main>

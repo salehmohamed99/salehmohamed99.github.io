@@ -2,221 +2,135 @@
 @let isRtl = langService.isRtl();
 @let contact = data.contact;
 
-<div class="page-container content-flow">
-  <!-- Page Header -->
-  <header class="page-header">
-    <span class="page-eyebrow">{{ contact.eyebrow }}</span>
-    <h1 class="page-title">{{ contact.title }}</h1>
-    <p class="page-lead">
-      {{ contact.subtitle }}
-    </p>
+<main class="container" id="main-content" tabindex="-1">
+  <header class="subpage-header">
+    <span class="eyebrow">{{ contact.eyebrow }}</span>
+    <h1 class="subpage-title">{{ contact.ctaHeading }}</h1>
+    <p class="subpage-lead">{{ contact.subtitle }}</p>
   </header>
 
-  <div class="section-separator" aria-hidden="true"></div>
-
-  <!-- Connect Channels & Form Section -->
-  <section class="section-row" id="connect-channels" aria-label="Connect Channels">
-    <h2 class="section-label">{{ isRtl ? 'قنوات التواصل' : 'Channels' }}</h2>
-
-    <div class="section-body">
-      <!-- 2-Column Connect Quick Cards -->
-      <div class="connect-grid">
-        <!-- Email -->
-        <a [href]="'mailto:' + config.social.email" class="connect-card">
-          <div class="card-start">
-            <div class="icon-wrap" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="svg-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-            </div>
-            <div class="card-meta">
-              <span class="card-title">{{ contact.emailLabel }}</span>
-              <span class="card-detail">{{ config.social.email }}</span>
-            </div>
-          </div>
-          <svg viewBox="0 0 20 20" fill="currentColor" class="arrow-svg" aria-hidden="true">
-            <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/>
+  <div class="contact-layout">
+    <!-- Direct Channels (NO phone number for privacy) -->
+    <div class="channels-col">
+      <a [href]="'mailto:' + config.social.email" class="channel-card glass-card">
+        <div class="channel-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
           </svg>
-        </a>
+        </div>
+        <div class="channel-info">
+          <span class="channel-label">{{ contact.emailLabel }}</span>
+          <span class="channel-val">{{ config.social.email }}</span>
+        </div>
+      </a>
 
-        <!-- Phone -->
-        <a [href]="'tel:' + config.metadata.phone" class="connect-card">
-          <div class="card-start">
-            <div class="icon-wrap" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="svg-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-            </div>
-            <div class="card-meta">
-              <span class="card-title">{{ contact.phoneLabel }}</span>
-              <span class="card-detail">{{ config.metadata.phone }}</span>
-            </div>
-          </div>
-          <svg viewBox="0 0 20 20" fill="currentColor" class="arrow-svg" aria-hidden="true">
-            <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/>
+      <a [href]="config.social.linkedin" target="_blank" rel="noopener noreferrer" class="channel-card glass-card">
+        <div class="channel-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
           </svg>
-        </a>
+        </div>
+        <div class="channel-info">
+          <span class="channel-label">{{ contact.linkedinLabel }}</span>
+          <span class="channel-val">linkedin.com/in/saleh-mohamed-567305220</span>
+        </div>
+      </a>
 
-        <!-- LinkedIn -->
-        <a [href]="config.social.linkedin" target="_blank" rel="noopener noreferrer" class="connect-card">
-          <div class="card-start">
-            <div class="icon-wrap" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="svg-icon" fill="currentColor">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-              </svg>
-            </div>
-            <div class="card-meta">
-              <span class="card-title">{{ contact.linkedinLabel }}</span>
-              <span class="card-detail">linkedin.com/in/saleh-mohamed-567305220</span>
-            </div>
-          </div>
-          <svg viewBox="0 0 20 20" fill="currentColor" class="arrow-svg" aria-hidden="true">
-            <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/>
+      <a [href]="config.social.github" target="_blank" rel="noopener noreferrer" class="channel-card glass-card">
+        <div class="channel-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.5.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10.02 10.02 0 0 0 22 12c0-5.52-4.48-10-10-10z"/>
           </svg>
-        </a>
+        </div>
+        <div class="channel-info">
+          <span class="channel-label">{{ contact.githubLabel }}</span>
+          <span class="channel-val">github.com/salehmohamed99</span>
+        </div>
+      </a>
 
-        <!-- GitHub -->
-        <a [href]="config.social.github" target="_blank" rel="noopener noreferrer" class="connect-card">
-          <div class="card-start">
-            <div class="icon-wrap" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="svg-icon" fill="currentColor">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-            </div>
-            <div class="card-meta">
-              <span class="card-title">{{ contact.githubLabel }}</span>
-              <span class="card-detail">github.com/salehmohamed99</span>
-            </div>
-          </div>
-          <svg viewBox="0 0 20 20" fill="currentColor" class="arrow-svg" aria-hidden="true">
-            <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/>
+      <a
+        [href]="config.social.cvUrl"
+        [attr.download]="config.social.cvFilename"
+        class="channel-card glass-card cv-card"
+      >
+        <div class="channel-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
           </svg>
-        </a>
-
-        <!-- ITI Certificates Folder -->
-        @if (config.social.certificatesUrl) {
-          <a [href]="config.social.certificatesUrl" target="_blank" rel="noopener noreferrer" class="connect-card">
-            <div class="card-start">
-              <div class="icon-wrap" aria-hidden="true">
-                <svg viewBox="0 0 24 24" class="svg-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                </svg>
-              </div>
-              <div class="card-meta">
-                <span class="card-title">{{ contact.certificatesLabel }}</span>
-                <span class="card-detail">{{ isRtl ? 'شهادات ITI الرسمية في Google Drive' : 'Official ITI Certificates on Google Drive' }}</span>
-              </div>
-            </div>
-            <svg viewBox="0 0 20 20" fill="currentColor" class="arrow-svg" aria-hidden="true">
-              <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/>
-            </svg>
-          </a>
-        }
-
-        <!-- CV Download -->
-        @if (config.social.cvUrl) {
-          <a [href]="config.social.cvUrl" target="_blank" rel="noopener noreferrer" class="connect-card">
-            <div class="card-start">
-              <div class="icon-wrap" aria-hidden="true">
-                <svg viewBox="0 0 24 24" class="svg-icon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                  <polyline points="14 2 14 8 20 8"/>
-                  <line x1="16" y1="13" x2="8" y2="13"/>
-                  <line x1="16" y1="17" x2="8" y2="17"/>
-                </svg>
-              </div>
-              <div class="card-meta">
-                <span class="card-title">{{ contact.cvLabel }}</span>
-                <span class="card-detail">{{ isRtl ? 'تحميل السيرة الذاتية بصيغة PDF' : 'Download Curriculum Vitae (PDF)' }}</span>
-              </div>
-            </div>
-            <svg viewBox="0 0 20 20" fill="currentColor" class="arrow-svg" aria-hidden="true">
-              <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/>
-            </svg>
-          </a>
-        }
-      </div>
-
-      <!-- Direct Message Form Container -->
-      <div class="message-form-container">
-        <h3 class="form-title">{{ contact.form.title }}</h3>
-
-        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="inquiry-form" novalidate>
-          <div class="form-grid">
-            <!-- Name -->
-            <div class="input-field" [class.has-error]="isFieldInvalid('name')">
-              <label for="contact-name" class="field-label">{{ contact.form.nameLabel }}</label>
-              <input
-                id="contact-name"
-                type="text"
-                formControlName="name"
-                class="field-input"
-                [placeholder]="contact.form.namePlaceholder"
-                autocomplete="name"
-              />
-              @if (isFieldInvalid('name')) {
-                <span class="error-text">{{ isRtl ? 'يرجى إدخال اسمك' : 'Name is required' }}</span>
-              }
-            </div>
-
-            <!-- Email -->
-            <div class="input-field" [class.has-error]="isFieldInvalid('email')">
-              <label for="contact-email" class="field-label">{{ contact.form.emailLabel }}</label>
-              <input
-                id="contact-email"
-                type="email"
-                formControlName="email"
-                class="field-input"
-                [placeholder]="contact.form.emailPlaceholder"
-                autocomplete="email"
-              />
-              @if (isFieldInvalid('email')) {
-                <span class="error-text">{{ isRtl ? 'بريد إلكتروني غير صالح' : 'Valid email required' }}</span>
-              }
-            </div>
-          </div>
-
-          <!-- Inquiry Type -->
-          <div class="input-field">
-            <label for="contact-type" class="field-label">{{ contact.form.typeLabel }}</label>
-            <select id="contact-type" formControlName="inquiryType" class="field-select">
-              @for (type of contact.form.types; track type.value) {
-                <option [value]="type.value">{{ type.label }}</option>
-              }
-            </select>
-          </div>
-
-          <!-- Message -->
-          <div class="input-field" [class.has-error]="isFieldInvalid('message')">
-            <label for="contact-message" class="field-label">{{ contact.form.messageLabel }}</label>
-            <textarea
-              id="contact-message"
-              formControlName="message"
-              rows="4"
-              class="field-textarea"
-              [placeholder]="contact.form.messagePlaceholder"
-            ></textarea>
-            @if (isFieldInvalid('message')) {
-              <span class="error-text">{{ isRtl ? 'يرجى كتابة تفاصيل رسالتك' : 'Message is required' }}</span>
-            }
-          </div>
-
-          @if (submissionCompleted()) {
-            <div class="alert-success" role="status">
-              <span class="dot"></span>
-              <span>{{ contact.form.successMessage }}</span>
-            </div>
-          }
-
-          <button type="submit" class="submit-btn" [disabled]="isSubmitting()">
-            <span>{{ isSubmitting() ? contact.form.submittingButton : contact.form.submitButton }}</span>
-            <svg viewBox="0 0 20 20" fill="currentColor" class="arrow-svg" aria-hidden="true">
-              <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/>
-            </svg>
-          </button>
-        </form>
-      </div>
+        </div>
+        <div class="channel-info">
+          <span class="channel-label">{{ contact.cvLabel }}</span>
+          <span class="channel-val">{{ config.social.cvFilename }}</span>
+        </div>
+      </a>
     </div>
-  </section>
-</div>
+
+    <!-- Inquiry Form -->
+    <div class="form-card glass-card">
+      <h2>{{ contact.form.title }}</h2>
+      <p class="form-hint">{{ contact.form.mailtoPrompt }}</p>
+
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="inquiry-form" novalidate>
+        <div class="input-group" [class.invalid]="isFieldInvalid('name')">
+          <label for="contact-name">{{ contact.form.nameLabel }}</label>
+          <input
+            id="contact-name"
+            type="text"
+            formControlName="name"
+            [placeholder]="contact.form.namePlaceholder"
+            autocomplete="name"
+          />
+          @if (isFieldInvalid('name')) {
+            <span class="error-msg">{{ isRtl ? 'الاسم مطلوب' : 'Name is required' }}</span>
+          }
+        </div>
+
+        <div class="input-group" [class.invalid]="isFieldInvalid('email')">
+          <label for="contact-email">{{ contact.form.emailLabel }}</label>
+          <input
+            id="contact-email"
+            type="email"
+            formControlName="email"
+            [placeholder]="contact.form.emailPlaceholder"
+            autocomplete="email"
+          />
+          @if (isFieldInvalid('email')) {
+            <span class="error-msg">{{ isRtl ? 'أدخل بريداً إلكترونياً صالحاً' : 'Enter a valid email address' }}</span>
+          }
+        </div>
+
+        <div class="input-group">
+          <label for="contact-type">{{ contact.form.typeLabel }}</label>
+          <select id="contact-type" formControlName="inquiryType">
+            @for (type of contact.form.types; track type.value) {
+              <option [value]="type.value">{{ type.label }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="input-group" [class.invalid]="isFieldInvalid('message')">
+          <label for="contact-message">{{ contact.form.messageLabel }}</label>
+          <textarea
+            id="contact-message"
+            formControlName="message"
+            rows="4"
+            [placeholder]="contact.form.messagePlaceholder"
+          ></textarea>
+          @if (isFieldInvalid('message')) {
+            <span class="error-msg">{{ isRtl ? 'الرسالة مطلوبة (10 أحرف على الأقل)' : 'Message is required (at least 10 characters)' }}</span>
+          }
+        </div>
+
+        @if (submissionCompleted()) {
+          <div class="success-banner" role="status">
+            {{ contact.form.successMessage }}
+          </div>
+        }
+
+        <button type="submit" class="btn-neon submit-btn" [disabled]="isSubmitting()">
+          {{ isSubmitting() ? contact.form.submittingButton : contact.form.submitButton }}
+        </button>
+      </form>
+    </div>
+  </div>
+</main>

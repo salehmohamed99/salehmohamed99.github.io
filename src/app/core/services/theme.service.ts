@@ -30,9 +30,8 @@ export class ThemeService {
         return;
       }
 
-      // Fallback to system preference
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      this.setTheme(prefersDark ? 'dark' : 'light', false);
+      // Default to dark mode to match the reference design identity
+      this.setTheme('dark', false);
     } catch {
       this.setTheme('dark', false);
     }
@@ -52,11 +51,16 @@ export class ThemeService {
         root.classList.remove('dark');
       }
 
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', newTheme === 'dark' ? '#0A0A0A' : '#F8FAFC');
+      }
+
       if (persist) {
         try {
           localStorage.setItem(THEME_STORAGE_KEY, newTheme);
         } catch {
-          // Ignore localStorage errors (e.g. private browsing storage quota)
+          // Ignore storage errors
         }
       }
     }

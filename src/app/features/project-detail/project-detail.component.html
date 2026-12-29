@@ -1,0 +1,181 @@
+@let data = langService.data();
+@let isRtl = langService.isRtl();
+@let proj = project();
+
+<main class="container" id="main-content" tabindex="-1">
+  @if (proj) {
+    <div class="breadcrumb-row">
+      <a routerLink="/projects" class="btn-link back-link">
+        <span aria-hidden="true">{{ isRtl ? '→' : '←' }}</span>
+        <span>{{ data.workHeader.backToProjects }}</span>
+      </a>
+    </div>
+
+    <header class="detail-hero glass-card">
+      <div class="detail-meta">
+        <span class="proj-badge">{{ proj.index }}</span>
+        <span class="proj-kicker">{{ proj.subtitle }} · {{ proj.category }}</span>
+      </div>
+      <h1 class="detail-title">{{ proj.title }}</h1>
+      <p class="detail-summary">{{ proj.summary }}</p>
+
+      <div class="project-tech">
+        @for (tag of proj.tags; track tag) {
+          <span>{{ tag }}</span>
+        }
+      </div>
+
+      @if (proj.repoUrl || proj.liveUrl) {
+        <div class="external-links">
+          @if (proj.liveUrl) {
+            <a [href]="proj.liveUrl" target="_blank" rel="noopener noreferrer" class="btn-neon">
+              {{ isRtl ? 'عرض المشروع المباشر' : 'Live Demo' }} ↗
+            </a>
+          }
+          @if (proj.repoUrl) {
+            <a [href]="proj.repoUrl" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+              {{ isRtl ? 'المستودع البرمجي' : 'Source Code' }} ↗
+            </a>
+          }
+        </div>
+      }
+    </header>
+
+    @if (proj.metrics?.length) {
+      <section class="metrics-strip glass-card" aria-label="Documented highlights">
+        @for (m of proj.metrics; track m.label) {
+          <div class="metric-cell">
+            <strong>{{ m.value }}</strong>
+            <span>{{ m.label }}</span>
+          </div>
+        }
+      </section>
+    }
+
+    <div class="detail-grid">
+      <!-- 01 Challenge -->
+      <section class="detail-card glass-card">
+        <h2>
+          <span class="sec-num">01</span>
+          {{ isRtl ? 'السياق والتحدي التقني' : 'Context & Technical Challenge' }}
+        </h2>
+        <p>{{ proj.caseStudy.challenge }}</p>
+      </section>
+
+      <!-- 02 Personal Contribution -->
+      <section class="detail-card glass-card accent-card">
+        <h2>
+          <span class="sec-num">02</span>
+          {{ data.workHeader.contributionLabel }}
+        </h2>
+        <p>{{ proj.caseStudy.solution }}</p>
+        <ul class="detail-list">
+          @for (item of proj.myContribution; track $index) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+        @if (proj.caseStudy.independentNote) {
+          <p class="independent-note">{{ proj.caseStudy.independentNote }}</p>
+        }
+      </section>
+
+      <!-- 03 Architecture Highlights -->
+      <section class="detail-card glass-card full-span">
+        <h2>
+          <span class="sec-num">03</span>
+          {{ isRtl ? 'أبرز تفاصيل البنية والتنفيذ' : 'Architecture & Implementation Highlights' }}
+        </h2>
+        <div class="highlights-grid">
+          @for (h of proj.caseStudy.architectureHighlights; track h.title) {
+            <div class="highlight-box">
+              <h3>{{ h.title }}</h3>
+              <p>{{ h.description }}</p>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- 04 Key Decisions -->
+      <section class="detail-card glass-card">
+        <h2>
+          <span class="sec-num">04</span>
+          {{ isRtl ? 'القرارات والتحديات الهندسية' : 'Key Decisions & Challenges' }}
+        </h2>
+        <ul class="detail-list">
+          @for (d of proj.caseStudy.keyDecisions; track $index) {
+            <li>{{ d }}</li>
+          }
+        </ul>
+      </section>
+
+      <!-- 05 Stack Breakdown -->
+      <section class="detail-card glass-card">
+        <h2>
+          <span class="sec-num">05</span>
+          {{ isRtl ? 'تفاصيل التقنيات المستخدمة' : 'Technology Stack Breakdown' }}
+        </h2>
+        <div class="stack-groups">
+          @for (g of proj.caseStudy.techStackDetailed; track g.category) {
+            <div class="stack-group">
+              <span class="stack-cat">{{ g.category }}</span>
+              <div class="project-tech">
+                @for (t of g.items; track t) {
+                  <span>{{ t }}</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- 06 Documented Results -->
+      <section class="detail-card glass-card full-span accent-card">
+        <h2>
+          <span class="sec-num">06</span>
+          {{ isRtl ? 'النتائج الموثّقة والخلاصة' : 'Documented Results & Takeaways' }}
+        </h2>
+        <ul class="detail-list">
+          @for (r of proj.caseStudy.results; track $index) {
+            <li>{{ r }}</li>
+          }
+        </ul>
+        <p class="takeaway-text">{{ proj.caseStudy.takeaways }}</p>
+      </section>
+    </div>
+
+    <!-- Prev / Next Navigation -->
+    <nav class="project-pager" aria-label="Project navigation">
+      @if (prevProject(); as prev) {
+        <a [routerLink]="['/projects', prev.id]" class="pager-card glass-card">
+          <span class="pager-label">{{ isRtl ? 'المشروع السابق →' : '← Previous Project' }}</span>
+          <strong>{{ prev.title }}</strong>
+        </a>
+      } @else {
+        <div></div>
+      }
+
+      @if (nextProject(); as next) {
+        <a [routerLink]="['/projects', next.id]" class="pager-card glass-card pager-next">
+          <span class="pager-label">{{ isRtl ? '← المشروع التالي' : 'Next Project →' }}</span>
+          <strong>{{ next.title }}</strong>
+        </a>
+      }
+    </nav>
+
+    <!-- CTA -->
+    <div class="detail-cta glass-card">
+      <a [href]="config.social.cvUrl" [attr.download]="config.social.cvFilename" class="btn-neon">
+        {{ data.hero.downloadCvLabel }}
+      </a>
+      <a routerLink="/contact" class="btn-ghost">
+        {{ isRtl ? 'تواصل لمناقشة مشروع مماثل' : 'Discuss a Similar Project' }}
+      </a>
+    </div>
+  } @else {
+    <div class="not-found glass-card">
+      <h1>{{ isRtl ? 'المشروع غير موجود' : 'Project Not Found' }}</h1>
+      <p>{{ isRtl ? 'يرجى العودة إلى قائمة المشاريع لاستعراض جميع دراسات الحالة.' : 'Please return to the projects page to explore all case studies.' }}</p>
+      <a routerLink="/projects" class="btn-neon">{{ data.workHeader.backToProjects }}</a>
+    </div>
+  }
+</main>

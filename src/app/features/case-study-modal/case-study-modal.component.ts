@@ -1,10 +1,12 @@
 import { Component, EventEmitter, HostListener, Input, Output, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Project } from '../../core/models/portfolio.models';
 import { LanguageService } from '../../core/services/language.service';
 
 @Component({
   selector: 'app-case-study-modal',
   standalone: true,
+  imports: [RouterLink],
   templateUrl: './case-study-modal.component.html',
   styleUrl: './case-study-modal.component.scss',
 })

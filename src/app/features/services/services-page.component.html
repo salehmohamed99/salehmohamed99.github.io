@@ -1,99 +1,44 @@
 @let data = langService.data();
 @let isRtl = langService.isRtl();
-@let expertise = data.expertiseHeader;
-@let pillars = data.approachPillars;
-@let servicesHeader = data.servicesHeader;
-@let services = data.services;
 
-<div class="page-container content-flow">
-  <!-- Page Header -->
-  <header class="page-header">
-    <span class="page-eyebrow">{{ isRtl ? 'الخدمات والمنهجية الهندسية' : 'Services & Approach' }}</span>
-    <h1 class="page-title">{{ servicesHeader.title }}</h1>
-    <p class="page-lead">
-      {{ servicesHeader.description }}
-    </p>
+<main class="container" id="main-content" tabindex="-1">
+  <header class="subpage-header">
+    <span class="eyebrow">{{ data.servicesHeader.eyebrow }}</span>
+    <h1 class="subpage-title">{{ data.servicesHeader.title }}</h1>
+    <p class="subpage-lead">{{ data.servicesHeader.description }}</p>
   </header>
 
-  <div class="section-separator" aria-hidden="true"></div>
-
-  <!-- Client Services Offerings -->
-  <section class="section-row" id="services-list" aria-label="Services Offerings">
-    <h2 class="section-label">{{ isRtl ? 'الخدمات' : 'Offerings' }}</h2>
-
-    <div class="section-body">
-      <div class="services-list">
-        @for (service of services; track service.index) {
-          <article class="service-card">
-            <div class="service-header">
-              <span class="service-index">{{ service.index }}</span>
-              <h3 class="service-title">{{ service.title }}</h3>
-            </div>
-
-            <p class="service-desc">{{ service.description }}</p>
-
-            <div class="service-deliverables">
-              <span class="deliverables-label">{{ isRtl ? 'المخرجات الرئيسية' : 'Key Deliverables' }}</span>
-              <ul class="deliverables-list">
-                @for (item of service.deliverables; track $index) {
-                  <li class="deliverable-item">
-                    <span class="bullet" aria-hidden="true">•</span>
-                    <span>{{ item }}</span>
-                  </li>
-                }
-              </ul>
-            </div>
-
-            <div class="service-footer">
-              <a routerLink="/contact" class="service-inquire-btn">
-                <span>{{ isRtl ? 'طلب الخدمة أو الاستفسار' : 'Inquire About Service' }}</span>
-                <svg viewBox="0 0 20 20" fill="currentColor" class="arrow-svg" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd"/>
-                </svg>
-              </a>
-            </div>
-          </article>
-        }
-      </div>
-    </div>
+  <section class="services-grid">
+    @for (service of data.services; track service.index) {
+      <article class="service-card glass-card">
+        <div class="service-top">
+          <span class="service-idx">{{ service.index }}</span>
+        </div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+        <ul class="deliverables-list">
+          @for (d of service.deliverables; track $index) {
+            <li>{{ d }}</li>
+          }
+        </ul>
+        <a routerLink="/contact" class="inquire-link">
+          {{ isRtl ? 'مناقشة هذا المجال' : 'Discuss This Area' }} →
+        </a>
+      </article>
+    }
   </section>
 
-  <div class="section-separator" aria-hidden="true"></div>
+  <section>
+    <h2 class="section-title">{{ data.howIWorkHeader.title }}</h2>
+    <p class="section-subtitle">{{ data.howIWorkHeader.description }}</p>
 
-  <!-- Engineering Approach Pillars -->
-  <section class="section-row" id="approach-pillars" aria-label="Engineering Approach">
-    <h2 class="section-label">{{ isRtl ? 'المنهجية الهندسية' : 'Pillars' }}</h2>
-
-    <div class="section-body">
-      <p class="intro-caption">{{ expertise.description }}</p>
-
-      <div class="pillars-list">
-        @for (pillar of pillars; track pillar.number) {
-          <article class="pillar-card">
-            <div class="pillar-header">
-              <span class="pillar-index">{{ pillar.number }}</span>
-              <h3 class="pillar-title">{{ pillar.title }}</h3>
-            </div>
-
-            <p class="pillar-summary">{{ pillar.summary }}</p>
-
-            <ul class="principles-list">
-              @for (principle of pillar.principles; track $index) {
-                <li class="principle-item">
-                  <span class="bullet" aria-hidden="true">—</span>
-                  <span>{{ principle }}</span>
-                </li>
-              }
-            </ul>
-
-            <div class="pillar-techs">
-              @for (tech of pillar.technologies; track $index) {
-                <span class="tech-tag">{{ tech }}</span>
-              }
-            </div>
-          </article>
-        }
-      </div>
+    <div class="principles-grid">
+      @for (p of data.howIWork; track p.title) {
+        <article class="principle-card glass-card">
+          <h4>{{ p.title }}</h4>
+          <p>{{ p.description }}</p>
+        </article>
+      }
     </div>
   </section>
-</div>
+</main>
