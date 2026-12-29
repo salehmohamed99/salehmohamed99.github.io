@@ -2,6 +2,8 @@
 
 Personal portfolio website for **Saleh Mohamed Abdelgaber** (`.NET Backend Developer | AI Applications & Automation`), built with **Angular 22**, **TypeScript**, **SCSS**, and **Angular SSR / Prerendering**.
 
+**Live Site**: [salehmohamed99.github.io](https://salehmohamed99.github.io/)
+
 ## Features
 
 - **Dark / Light Theme Toggle** — Defaults to an obsidian neon-green glassmorphism dark theme (`#050505` / `#00FF00`) with a smooth switch to a high-contrast emerald light theme (`#F8FAFC` / `#16A34A`), persisted in `localStorage`.
@@ -100,6 +102,24 @@ Open `http://localhost:4200/` in your browser. The dev server reloads automatica
 | `npm run build` | Build production bundle and prerender all 11 static routes into `dist/` |
 | `npm run serve:ssr:saleh-portfolio` | Run the built SSR Node/Express server |
 | `npm test` | Run unit tests with Vitest |
+
+## Deployment (GitHub Pages)
+
+Automated deployment is configured in `.github/workflows/deploy.yml` for the root domain **`https://salehmohamed99.github.io/`**:
+
+1. Rename the GitHub repository to `salehmohamed99.github.io` (public) and update your local remote:
+   ```bash
+   git remote set-url origin https://github.com/salehmohamed99/salehmohamed99.github.io.git
+   ```
+2. Push to `main`:
+   ```bash
+   git add .
+   git commit -m "Configure GitHub Pages deployment"
+   git push -u origin main
+   ```
+3. In GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Every push to `main` builds and prerenders all 11 static routes, adds `.nojekyll` and `404.html`, and deploys automatically.
 
 ## Contact
 
